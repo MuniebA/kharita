@@ -30,3 +30,6 @@ Thumbs.db
 # Documentation build output; live maps are drawn when the site is published
 site/
 website/live/
+
+# Scratch exports from spikes
+spike_out/

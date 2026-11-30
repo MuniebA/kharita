@@ -6,13 +6,11 @@
 
 ## Install
 
-kharita is not on PyPI yet. Until the 0.1.0 release, install it from GitHub:
-
 ```bash
-pip install "kharita @ git+https://github.com/MuniebA/kharita"
+pip install kharita
 ```
 
-It needs Python 3.11 or newer and brings numpy, geopandas and Lonboard with it.
+It needs Python 3.11 or newer and brings numpy, geopandas and Lonboard with it. The latest code, before it is released, installs from GitHub with `pip install "kharita @ git+https://github.com/MuniebA/kharita"`.
 
 ## Optional extras
 
@@ -20,11 +18,11 @@ It needs Python 3.11 or newer and brings numpy, geopandas and Lonboard with it.
 | --- | --- | --- |
 | `terrain` | contourpy, Pillow | `kh.contours()` |
 | `demo` | overturemaps | downloading city roads and buildings in the gallery notebooks |
-| `docs` | MkDocs Material | building this site |
+| `docs` | MkDocs Material, Playwright | building this site and its map pictures |
 | `dev` | pytest, ruff, JupyterLab | working on kharita itself |
 
 ```bash
-pip install "kharita[terrain] @ git+https://github.com/MuniebA/kharita"
+pip install "kharita[terrain]"
 ```
 
 ## Check it works
@@ -32,13 +30,14 @@ pip install "kharita[terrain] @ git+https://github.com/MuniebA/kharita"
 ```python
 import kharita as kh
 
+print(kh.__version__)       # 0.1.0
 kh.help()                  # every utility, one line each
 kh.explain("fill-[pop] ramp-viridis scheme-q5")   # what a style compiles to
 ```
 
 ## Where maps show
 
-Maps display in Jupyter, JupyterLab, VS Code notebooks and Google Colab. In Colab, run the install line in a cell first, starting with `!`. Exported pages open in any modern browser.
+Maps display in Jupyter, JupyterLab, VS Code notebooks and Google Colab. In Colab, run `!pip install kharita` in a cell first. Exported pages open in any modern browser.
 
 !!! note "Internet"
     Basemaps, relief, satellite imagery and elevation tiles stream from open servers, so maps need internet when they are drawn. Your data stays in your notebook.

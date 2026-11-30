@@ -16,4 +16,4 @@
 
 **Are Arabic labels supported?** Labels show; check that the letters join and read right to left on your map. Loading MapLibre's right-to-left text plugin, so Arabic always shapes correctly, is planned for v0.2.
 
-**Does it work in Colab?** Yes: `!pip install "kharita @ git+https://github.com/MuniebA/kharita"`, then use it as in any notebook.
+**Does it work in Colab?** Yes: `!pip install kharita`, then use it as in any notebook.

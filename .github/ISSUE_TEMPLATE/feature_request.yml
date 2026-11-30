@@ -1,0 +1,28 @@
+name: Feature request
+description: A map you want to make that kharita cannot make yet.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: map
+    attributes:
+      label: The map you want
+      description: Describe it, or link to a picture of a map like it.
+    validations:
+      required: true
+  - type: textarea
+    id: style
+    attributes:
+      label: How you would like to write it
+      description: The style string or function call you would expect to type.
+      render: python
+  - type: textarea
+    id: now
+    attributes:
+      label: What you do today
+      description: Plain Lonboard, another library, or not possible at all.
+  - type: checkboxes
+    id: roadmap
+    attributes:
+      label: Roadmap
+      options:
+        - label: I checked the [roadmap](https://kharita.space/project/roadmap/) and it is not already planned

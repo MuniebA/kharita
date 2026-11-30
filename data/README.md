@@ -30,4 +30,4 @@ The figures are census-based estimates for planning and demonstration, not curre
 
 ## Gallery downloads
 
-The notebooks in `examples/` download their own open data into `data/raw/` on first run and reuse it; nothing is committed. Sources and licences are listed in [`examples/README.md`](../examples/README.md). The food insecurity example needs one manual download from HDX, described in the notebook.
+The notebooks in `examples/` download their own open data into `data/raw/` on first run and reuse it; nothing is committed. Sources and licences are listed in [`examples/README.md`](../examples/README.md). The food insecurity example finds its file through HDX's open API; if HDX cannot be reached, it says which file to download by hand.

@@ -1,6 +1,7 @@
 """Phase 6a: size and width by data, dashes, data labels, the topo theme and contours."""
 
 import base64
+import importlib.util
 import json
 import math
 
@@ -184,8 +185,15 @@ def _cone(z, x, y):
     return np.maximum(3000 - 12 * dist, 0).astype(np.float32)
 
 
+# kh.contours needs the terrain extra
+TERRAIN = all(importlib.util.find_spec(m) for m in ("contourpy", "PIL"))
+needs_terrain = pytest.mark.skipif(not TERRAIN, reason="needs pip install kharita[terrain]")
+
+
 @pytest.fixture
 def cone(monkeypatch):
+    if not TERRAIN:
+        pytest.skip("needs pip install kharita[terrain]")
     monkeypatch.setattr(terrain, "_fetch_tile", _cone)
     z = 10
     c = 256 * 2 ** z / 2 + 300
@@ -234,6 +242,7 @@ def test_smoothing_keeps_flat_ground_flat():
     assert np.allclose(terrain._smooth(flat, 1.5), 400.0)
 
 
+@needs_terrain
 def test_bad_bounds():
     with pytest.raises(ValueError, match="west, south, east, north"):
         kh.contours((40, 10, 30, 20))

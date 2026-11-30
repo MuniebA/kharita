@@ -7,6 +7,9 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+if not (ROOT / "website").exists():
+    # The source release ships the package and its tests, not the documentation site
+    pytest.skip("documentation site not in this copy", allow_module_level=True)
 sys.path.insert(0, str(ROOT / "tools"))
 
 from doc_examples import EXAMPLES  # noqa: E402

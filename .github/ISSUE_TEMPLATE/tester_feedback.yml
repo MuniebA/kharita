@@ -1,0 +1,53 @@
+name: Tester feedback
+description: For testers of kharita 0.1. Tell us how the task went.
+title: "Tester feedback: "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing. The task is in [docs/TESTERS.md](https://github.com/MuniebA/kharita/blob/main/docs/TESTERS.md). Please fill this in right after you finish, while you remember where you got stuck.
+  - type: dropdown
+    id: done
+    attributes:
+      label: Did you make a classified map of your own data without help?
+      options: ["Yes, without help", "Yes, but I needed help", "No"]
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: About how long did it take, from install to a map you were happy with?
+      placeholder: 20 minutes
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Every point where you got stuck
+      description: One per line. What you tried, what happened, and what got you unstuck (if anything). Small things matter.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The code for your final map
+      render: python
+  - type: textarea
+    id: map
+    attributes:
+      label: A screenshot of your map
+      description: Paste or drop an image here.
+  - type: dropdown
+    id: background
+    attributes:
+      label: Your background
+      options: [GIS professional, Data scientist or analyst, Student, Developer, Other]
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where you ran it
+      options: [Jupyter Notebook, JupyterLab, VS Code, Google Colab, Other]
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else
+      description: What you liked, what you expected kharita to do, what you would try next.

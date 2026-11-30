@@ -2,7 +2,7 @@
 
 # Ramps
 
-<p class="kh-lead">About 170 named colour ramps for data: sequential, diverging and categorical, each checked for even lightness and colour-blind safety.</p>
+<p class="kh-lead">About 150 named colour ramps for data: sequential, diverging and categorical, each checked for even lightness and colour-blind safety.</p>
 
 ## Using a ramp
 

@@ -1,0 +1,48 @@
+name: Bug report
+description: Something broke, drew wrong, or an error message did not help.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A confusing error message counts as a bug too.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what you got instead. A screenshot of the map helps.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that shows it
+      description: The smallest code that shows the problem, ideally with public data or a few made-up rows.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message
+      description: The full message, if there was one.
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "Run: import kharita, lonboard, sys; print(kharita.__version__, lonboard.__version__, sys.version)"
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where the map was shown
+      options: [Jupyter Notebook, JupyterLab, VS Code, Google Colab, Exported HTML page, Other]
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and browser
+      placeholder: Windows 11, Chrome 131

@@ -38,7 +38,7 @@ kh.map(states, "theme-paper fill-[pop/area_km2] ramp-ylorrd scheme-q5 stroke-whi
 </div>
 <div class="kh-card" markdown>
 ### Every colour by name
-22 Tailwind families, any hex colour, about 170 named ramps from ColorBrewer, matplotlib, Crameri, cmocean and CARTOColors, and the IPC and WorldCover standards.
+22 Tailwind families, any hex colour, about 150 named ramps from ColorBrewer, matplotlib, Crameri, cmocean and CARTOColors, and the IPC and WorldCover standards.
 </div>
 <div class="kh-card" markdown>
 ### Title and legend done

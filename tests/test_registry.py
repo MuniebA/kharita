@@ -48,8 +48,12 @@ def test_bad_examples_raise(name, example):
         kh.parse(with_context(name, example))
 
 
+GRAMMAR = Path(__file__).parents[1] / "docs" / "GRAMMAR.md"
+
+
+@pytest.mark.skipif(not GRAMMAR.exists(), reason="docs/ not in this copy")
 def test_grammar_doc_mentions_every_utility():
-    doc = (Path(__file__).parents[1] / "docs" / "GRAMMAR.md").read_text(encoding="utf-8")
+    doc = GRAMMAR.read_text(encoding="utf-8")
     # Bare utilities such as glow appear without a dash
     missing = [u.name for u in UTILITIES.values()
                if f"`{u.name}-" not in doc and not (u.bare and f"`{u.name}`" in doc)]

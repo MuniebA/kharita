@@ -4,23 +4,39 @@ build-backend = "hatchling.build"
 
 [project]
 name = "kharita"
-version = "0.0.11"
-description = "Classified, legended Lonboard maps from one style string."
+dynamic = ["version"]
+description = "Designed, classified and legended Lonboard maps for Python from one Tailwind-style string."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Munieb Awad" }]
-keywords = ["gis", "maps", "lonboard", "choropleth", "geopandas"]
+keywords = ["gis", "maps", "cartography", "lonboard", "choropleth", "geopandas", "tailwind", "jupyter"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
+    "Framework :: Jupyter",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Visualization",
 ]
 dependencies = [
     "numpy>=1.26",
     "geopandas>=1.0",
     "lonboard[geopandas]>=0.17,<0.18",
 ]
+
+[project.urls]
+Homepage = "https://kharita.space"
+Documentation = "https://kharita.space"
+Source = "https://github.com/MuniebA/kharita"
+Issues = "https://github.com/MuniebA/kharita/issues"
+Changelog = "https://github.com/MuniebA/kharita/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [
@@ -29,6 +45,8 @@ dev = [
     "jupyterlab>=4",
     "openpyxl>=3.1",
     "contourpy>=1.2",
+    "build>=1.2",
+    "twine>=5",
 ]
 # The documentation site and its map screenshots
 docs = [
@@ -45,8 +63,16 @@ demo = [
     "overturemaps>=2.1",
 ]
 
+[tool.hatch.version]
+path = "kharita/__init__.py"
+
 [tool.hatch.build.targets.wheel]
 packages = ["kharita"]
+
+# The source release holds the package and its tests, not the docs site or notebooks
+[tool.hatch.build.targets.sdist]
+include = ["/kharita", "/tests", "/README.md", "/CHANGELOG.md", "/LICENSE", "/pyproject.toml"]
+exclude = ["**/__pycache__"]
 
 [tool.ruff]
 line-length = 100

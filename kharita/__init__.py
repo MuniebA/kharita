@@ -17,7 +17,7 @@ from kharita.parser import define, explain, help, parse, utilities, validate
 from kharita.spec import StyleSpec
 from kharita.terrain import contours
 
-__version__ = "0.0.11"
+__version__ = "0.1.0"
 
 __all__ = [
     "BindingError",

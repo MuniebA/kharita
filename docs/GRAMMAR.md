@@ -76,7 +76,7 @@ A colour is `<family>-<shade>` (22 families, shades 50 to 950), `white`, `black`
 
 ## Ramps
 
-About 160 ramps by name. Run `kh.ramps()` to see them all as swatches, `kh.ramps(kind="diverging")` or `kh.ramps(search="sun")` to narrow the list.
+About 150 ramps by name. Run `kh.ramps()` to see them all as swatches, `kh.ramps(kind="diverging")` or `kh.ramps(search="sun")` to narrow the list.
 
 | Collection | Examples | Licence |
 | --- | --- | --- |

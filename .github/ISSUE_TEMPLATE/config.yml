@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://kharita.space
+    about: Guides, every utility with examples, and every error with its fix.
+  - name: Cheat sheet
+    url: https://kharita.space/reference/cheatsheet/
+    about: Every utility on one page.
