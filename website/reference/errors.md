@@ -31,6 +31,10 @@
 | label-[...] adds N labels | more than 5,000 labels; the map hides overlaps |
 | no value 'x'; its colour or position is not used | a key in `colors=` or `order=` is not in the data |
 
+## The map shows as text
+
+Output like `VBox(children=(HTML(value='<style>...` means Jupyter cannot draw interactive maps yet. It happens when kharita was installed after Jupyter started, for example with `%pip install kharita` in a running notebook. Stop Jupyter, start it again and reload the page; restarting the kernel is not enough. In VS Code, reload the window. Exported HTML pages are not affected.
+
 ## The map is blank
 
 - No internet: basemaps and tiles stream from open servers.

@@ -39,6 +39,9 @@ kh.explain("fill-[pop] ramp-viridis scheme-q5")   # what a style compiles to
 
 Maps display in Jupyter, JupyterLab, VS Code notebooks and Google Colab. In Colab, run `!pip install kharita` in a cell first. Exported pages open in any modern browser.
 
+!!! warning "Map shows as text, like `VBox(children=...)`"
+    Jupyter loads its support for interactive maps when it starts. If you installed kharita from inside a running notebook (`%pip install kharita`), stop Jupyter and start it again, then reload the page. Restarting the kernel is not enough. In VS Code, reload the window. Colab needs no restart.
+
 !!! note "Internet"
     Basemaps, relief, satellite imagery and elevation tiles stream from open servers, so maps need internet when they are drawn. Your data stays in your notebook.
 

@@ -16,6 +16,8 @@ pip install kharita
 
 In Google Colab, run `!pip install kharita` in the first cell. Python 3.11 or newer.
 
+Install it before you start Jupyter. If you install it from inside a running notebook and the map shows as text like `VBox(children=...)`, stop Jupyter, start it again and reload the page. That one is known, so you do not need to report it.
+
 ## The task
 
 Make a **classified map of your own data**: areas, points or lines coloured by one of your columns, in a few classes, with a legend and a title, on a basemap that suits it. Then save it as an HTML page with `.to_html("my_map.html")` and open the page in your browser.
