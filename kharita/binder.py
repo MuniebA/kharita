@@ -26,6 +26,7 @@ DEFAULT_HEIGHT_SHARE = 0.1
 DEFAULT_SIZE_MAX = 24.0
 DEFAULT_WIDTH_MAX = 8.0
 MIN_WIDTH = 0.5
+MIN_RADIUS = 1.0
 
 
 @dataclass(frozen=True)
@@ -195,7 +196,10 @@ def _radius(spec: StyleSpec, data: pd.DataFrame) -> tuple[np.ndarray, float, flo
     biggest = spec.size_max or DEFAULT_SIZE_MAX
     if top == 0:
         return np.zeros(len(clean), dtype=np.float32), biggest, 0.0
-    return (biggest * np.sqrt(clean / top)).astype(np.float32), biggest, top
+    radius = biggest * np.sqrt(clean / top)
+    # Small but real values stay visible; zero and negative values still vanish
+    radius = np.where(clean > 0, np.maximum(radius, MIN_RADIUS), 0.0)
+    return radius.astype(np.float32), biggest, top
 
 
 def _width(spec: StyleSpec, data: pd.DataFrame) -> tuple[np.ndarray, float, float]:

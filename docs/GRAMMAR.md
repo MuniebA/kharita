@@ -12,6 +12,8 @@ kh.map(states, "fill-[pop/area] ramp-ylorrd scheme-q5 stroke-1 stroke-white", le
 
 ## Functions
 
+Every utility on one page: [CHEATSHEET.md](CHEATSHEET.md). Worked examples: [examples/](../examples/README.md).
+
 | Function | Returns |
 | --- | --- |
 | `kh.map(gdf, style, legend=None, basemap=None, height=500, title=None, subtitle=None, source=None, colors=None, order=None)` | A `kh.Map`; shows itself in a notebook. `basemap=` takes any basemap name and overrides the style; `title`, `subtitle` and `source` draw the title card top left; `colors` and `order` fix category colours |
@@ -43,7 +45,7 @@ A colour is `<family>-<shade>` (22 families, shades 50 to 950), `white`, `black`
 | `stroke-<n>` | Outline or line width in pixels | `stroke-2` |
 | `stroke-[<expr>]` | Line colour by data, for line layers | `stroke-[speed]` |
 | `size-<n>` | Point radius in pixels | `size-6` |
-| `size-[<expr>]` | Circles sized by data: area grows with the value, with a nested-circle key in the legend. Points only; turn polygons into points with `gdf.representative_point()` | `size-[pop]` |
+| `size-[<expr>]` | Circles sized by data: area grows with the value, with a nested-circle key in the legend. Points only; turn polygons into points with `gdf.representative_point()`. Values above zero never shrink below 1 pixel | `size-[pop]` |
 | `size-max-<n>` | Radius of the largest circle (default 24) | `size-max-30` |
 | `width-[<expr>]` | Line or outline width by data, never thinner than half a pixel, with a key in the legend | `width-[rank]` |
 | `width-max-<n>` | Width of the widest line (default 8) | `width-max-10` |
@@ -147,7 +149,7 @@ Every basemap is keyless. Three are hosted by OpenFreeMap and used as they are; 
 
 | Utility | Meaning | Example |
 | --- | --- | --- |
-| `theme-<name>` | Basemap, default ramp and legend style together: `paper` (ylorrd), `midnight` (viridis), `mono` (blues), `neon` (plasma), `topo` (terrain) | `theme-midnight` |
+| `theme-<name>` | Basemap, default ramp and legend style together: `paper` (ylorrd), `midnight` (viridis), `mono` (blues), `neon` (plasma), `topo` (terrain), `satellite` and `hybrid` (plasma) | `theme-midnight` |
 | `relief-soft` | Shaded terrain, one light source | `relief-soft` |
 | `relief-steps` | Flat colour bands by height, like a layered model, with a faint shade | `relief-steps` |
 | `relief-sharp` | Shaded terrain lit from four directions; crisper ridges | `relief-sharp` |

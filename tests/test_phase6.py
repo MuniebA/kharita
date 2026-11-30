@@ -28,6 +28,12 @@ def test_size_by_data_scales_area_not_radius(points):
     assert radii[0] == pytest.approx(20 * math.sqrt(1 / 5), rel=1e-5)
 
 
+def test_tiny_values_keep_a_visible_circle(points):
+    df = points.assign(mw=[1, 0, 22500, 50, 100])
+    radii = kh.bind(df, "size-[mw] size-max-16").radius
+    assert radii[0] == pytest.approx(1.0) and radii[1] == 0 and radii[2] == pytest.approx(16)
+
+
 def test_size_on_polygons_explains_the_fix(polygons):
     with pytest.raises(kh.BindingError, match="representative_point"):
         kh.layer(polygons, "size-[pop]")
@@ -43,6 +49,16 @@ def test_negative_sizes_warn_and_vanish(points):
 def test_size_legend_shows_nested_circles(points):
     html = kh.map(points, "size-[value] fill-rose-500").legend_html()
     assert "Circle size shows" in html and html.count("<circle") == 3
+
+
+def test_size_key_labels_never_overlap(points):
+    import re
+
+    from kharita.legend import LABEL_GAP, size_block
+
+    svg = size_block("mw", 22500, 16)
+    ys = [float(y) for y in re.findall(r'<text x="[^"]+" y="([^"]+)"', svg)]
+    assert len(ys) == 3 and all(b - a >= LABEL_GAP - 1e-6 for a, b in zip(ys, ys[1:], strict=False))
 
 
 def test_size_max_needs_size_by():

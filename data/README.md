@@ -17,20 +17,9 @@ https://data.humdata.org/dataset/cod-ab-sdn, licence CC BY-IGO.
 
 Do **not** use `sudan-administative-boundaries-1`: its licence is humanitarian use only.
 
-Khartoum roads and buildings: OpenStreetMap contributors, ODbL 1.0. Downloaded by notebooks/00b_city_data.ipynb; not committed.
-
 ## Attribution to show with every demo map
 
-> Boundaries and population: U.S. Census Bureau, via HDX, CC BY 4.0. Simplified and joined for this demo.
-
-Licence: https://creativecommons.org/licenses/by/4.0/
-
-## What the numbers are
-
-- Boundaries: `SD_GEOG_ADM1_RetabGeog_uscb_202101` layer (18 states).
-- Population: `POP_TP_T` (total population, institutional and non-institutional) from the `Population_RetabGeog` sheet.
-- These are 2008 census figures, retabulated to current state boundaries. They are not current counts.
-- Joined on `GEO_MATCH`; all 18 states matched by code and name.
+> Boundaries and population: U.S. Census Bureau, via HDX (CC BY).
 
 ## Layout
 
@@ -39,3 +28,6 @@ Licence: https://creativecommons.org/licenses/by/4.0/
 
 The figures are census-based estimates for planning and demonstration, not current counts.
 
+## Gallery downloads
+
+The notebooks in `examples/` download their own open data into `data/raw/` on first run and reuse it; nothing is committed. Sources and licences are listed in [`examples/README.md`](../examples/README.md). The food insecurity example needs one manual download from HDX, described in the notebook.

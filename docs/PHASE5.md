@@ -56,7 +56,7 @@ Then run `notebooks/00b_city_data.ipynb` once, and `notebooks/05b_city_and_relie
 
 ## City and relief check (`notebooks/05b_city_and_relief.ipynb`)
 
-All 12 tests passed on central Khartoum: 10,706 roads and 71,223 buildings. Findings: extruded buildings showed white speckle (fixed in 5c); a pale square near Jebel Marra appears in every relief design and looks like a gap in the elevation tiles. Preferred looks: muted for city basemaps, `relief-tint` on neon.
+All 12 tests passed on central Khartoum: 10,706 roads and 71,223 buildings. Findings: extruded buildings showed white speckle (fixed in 5c); a pale square near Jebel Marra appears in every relief design and looks like a gap in the elevation tiles (corrected in Phase 6b: it is a park or vegetation area in the vector tiles; `parks-none` hides it). Preferred looks: muted for city basemaps, `relief-tint` on neon.
 
 ## What was built (5c)
 

@@ -221,6 +221,9 @@ def _key_value(x: float, fmt=None) -> str:
                                                                   else 1)
 
 
+LABEL_GAP = 12
+
+
 def size_block(label: str, top: float, biggest: float, fmt=None, dark: bool = False) -> str:
     """Key for circles sized by data: three nested circles with their values."""
     t = DARK if dark else LIGHT
@@ -228,17 +231,21 @@ def size_block(label: str, top: float, biggest: float, fmt=None, dark: bool = Fa
     radii = [biggest * np.sqrt(v / top) if top else 0 for v in values]
     width, height = 2 * biggest + 84, 2 * biggest + 4
     bottom = height - 2
-    parts = []
+    parts, last = [], -LABEL_GAP
     for v, r in zip(values, radii, strict=True):
         cy = bottom - r
         x_end = 2 * biggest + 10
+        # Small circles sit close together, so their labels step down to stay apart
+        y = max(cy - r, last + LABEL_GAP)
+        last = y
         parts.append(f'<circle cx="{biggest + 2:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="none" '
                      f'stroke="{t["quiet"]}" stroke-width="1"/>'
                      f'<line x1="{biggest + 2:.1f}" y1="{cy - r:.1f}" x2="{x_end:.1f}" '
-                     f'y2="{cy - r:.1f}" stroke="{t["quiet"]}" stroke-width="0.6" '
+                     f'y2="{y:.1f}" stroke="{t["quiet"]}" stroke-width="0.6" '
                      'stroke-dasharray="2 2"/>'
-                     f'<text x="{x_end + 4:.1f}" y="{cy - r + 3.5:.1f}" font-size="10.5" '
+                     f'<text x="{x_end + 4:.1f}" y="{y + 3.5:.1f}" font-size="10.5" '
                      f'fill="{t["ink"]}">{escape(_key_value(v, fmt))}</text>')
+    height = max(height, last + 8)
     svg = (f'<svg width="{width:.0f}" height="{height:.0f}" viewBox="0 0 {width:.0f} '
            f'{height:.0f}" style="display:block;overflow:visible">{"".join(parts)}</svg>')
     return (

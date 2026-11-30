@@ -1,6 +1,6 @@
 # Phase 6: Symbols, labels, contours and the gallery
 
-**Status:** 6a passed on the laptop; 6b built 13 Nov 2026, 877 tests passing, check notebook `notebooks/06b_contours_satellite_compare.ipynb` to run. 6c (scenario gallery, README, cheat sheet) next.
+**Status:** 6a and 6b passed on the laptop; 6c built 13 Nov 2026, 883 tests passing. Phase 6 closes once `notebooks/06c_gallery_check.ipynb` passes. Phase 7 (release) next.
 
 ## Goal
 
@@ -42,7 +42,7 @@ pip install -e .[dev,demo,terrain]
 pytest -q
 ```
 
-Then run `notebooks/06b_contours_satellite_compare.ipynb` (and `06a` for the 6a features) top to bottom (needs `00` and `00b` data, and internet for the elevation tiles), and fill in the results table.
+Then run `notebooks/06c_gallery_check.ipynb`, which runs every example, and `06a` and `06b` for the earlier features (needs `00` and `00b` data, and internet for the elevation tiles), and fill in the results table.
 
 ## 6a check (`notebooks/06a_symbols_labels_contours.ipynb`)
 
@@ -67,9 +67,45 @@ Cause: contours were traced from tiles blurred by only one pixel. At zoom 9 to 1
 - Satellite maps skip flat building footprints (the imagery shows the roofs) and the ground-colour warning (the ground is a photo).
 - `kh.compare` links views through the Python kernel, so linking works in a live notebook, not in exported HTML.
 
+## 6b check (`notebooks/06b_contours_satellite_compare.ipynb`)
+
+All 8 tests passed: detail levels, topographic map beside imagery, contours over the Phase 5 relief designs, imagery with relief, the Red Sea hills (194 lines, down from 662), city data on imagery, two imagery years, export.
+
+Munieb's question about the yellow box near Jebel Marra corrected an earlier finding. It is not a gap in the elevation tiles, as noted in 05b and 6a: it is a park or vegetation area in the OpenStreetMap vector tiles, which every theme draws in its `parks` colour (pale yellow on `topo`, cream on `paper`). It shows in every theme with land fills and is absent on satellite maps, which skip those layers. `parks-none` hides it; the gallery's topographic maps use it.
+
+## What was built (6c)
+
+| Change | Where |
+| --- | --- |
+| Gallery: seven notebooks on open data, each running top to bottom and downloading its own data into `data/raw/` | `examples/`, `examples/README.md` |
+| Cheat sheet generated from the registry, with a test that fails when it falls out of date | `kharita/cheatsheet.py`, `tools/make_cheatsheet.py`, `docs/CHEATSHEET.md`, `tests/test_cheatsheet.py` |
+| README: pitch, install from GitHub, what a style can say, the same map in plain Lonboard, not-for list, status, credits | `README.md` |
+| Circles sized by data never shrink below 1 pixel for values above zero, so small power plants still show beside the largest | `binder.py` |
+| Circle-size key: labels step down when circles are close, so they never overlap | `legend.py` |
+| `theme-` lists every theme, including topo, satellite and hybrid | `registry.py` |
+| Runner that executes every example and reports status, warnings and time | `notebooks/06c_gallery_check.ipynb` |
+
+| Example | Shows | Data |
+| --- | --- | --- |
+| 01 Sudan by state | Print choropleth, dark 3D, circles over colour, quantiles beside equal intervals | 2008 census; names from geoBoundaries (OCHA, CC BY 3.0 IGO) |
+| 02 Central Khartoum | Roads by class and rank, street names, buildings at true height, streets over imagery | Overture Maps |
+| 03 Earthquakes | Circles by strength, colour by depth class, labels, glow | USGS feed, public domain |
+| 04 Food insecurity | IPC phase per state by the 20% rule with the official colours; share in Phase 3 or worse | IPC via HDX (manual download) |
+| 05 US unemployment | County choropleth, classes around the national rate, quantiles beside fixed breaks | BLS and Census via plotly/datasets |
+| 06 Power plants | 35,000 points, fixed fuel colours, sized by capacity; Sudan's plants on imagery | Global Power Plant Database, WRI, CC BY 4.0 |
+| 07 Jebel Marra in relief | Topographic map, imagery side by side, detail levels, coloured contours over relief | Mapzen Terrain Tiles; Sentinel-2 cloudless |
+
+## Decisions (6c)
+
+- Examples live in `examples/`, separate from the phase check notebooks, so the README can link to them and they ship as documentation.
+- Each example downloads into `data/raw/` once and reuses the copy. Only the IPC data needs a manual download, because HDX files are not at stable URLs.
+- IPC states are classified by the IPC's 20% rule: the most severe phase that at least 20% of people are in, counting worse phases ([FEWS NET](https://fews.net/about/integrated-phase-classification)). The notebook says this is a simplification: Famine also needs malnutrition and mortality evidence, and IPC classifies smaller areas than states.
+- The US diverging map uses breaks set by hand around 4.9%. `scheme-div` makes classes symmetric around the centre, which on skewed data like unemployment leaves classes with negative rates and puts 90% of counties in the middle.
+- Earthquakes are sized by 10 to the power of half the magnitude, so a magnitude 7 circle is about 13 times as wide as a magnitude 2.5 one; sized by magnitude itself it would be less than twice as wide.
+- Tested here on real data for Sudan names, US counties and power plants; the USGS feed, IPC CSV and elevation tiles were not reachable from the build machine and were tested with stand-ins in their published shapes.
+
 ## Known issues
 
 - Labels follow MapLibre collision rules, so some are hidden when crowded; zoom in to see them.
 - Contours at the edge of the box are clipped, not closed.
-- The pale square near Jebel Marra is a patch of coarser source data in the elevation tiles; generalisation hides its edges but cannot add detail it lacks.
 - Imagery stops getting sharper past zoom 14 (10 m Sentinel-2 pixels).
