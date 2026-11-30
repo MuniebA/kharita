@@ -138,6 +138,7 @@ Before Phase 7, Munieb asked for: seven analysis features (buffer, overlay, prox
 | 50 docs examples in one registry, the single source for page code and pictures | `tools/doc_examples.py` |
 | `tools/make_screenshots.py`: draws each example as a JPEG and a live page; skips ones already drawn, retries a slow page once, and refreshes the pages even after a failure | `tools/` |
 | GitHub Action that draws the maps, builds and publishes to GitHub Pages | `.github/workflows/docs.yml` |
+| Build hook that drops "Open live map" where no live page was drawn (maps whose data stays on the laptop) | `tools/docs_hooks.py` |
 | `docs` extra: MkDocs Material, Playwright | `pyproject.toml` |
 
 ## Decisions (6d, 6e)

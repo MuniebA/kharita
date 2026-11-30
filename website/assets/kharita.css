@@ -98,3 +98,9 @@
 .md-typeset .md-button--primary { background: var(--kh-ink); border-color: var(--kh-ink); color: var(--md-default-bg-color); }
 [data-md-color-scheme="slate"] .md-typeset .md-button--primary { background: var(--kh-sky); border-color: var(--kh-sky); color: #ffffff; }
 .md-typeset .md-button:focus, .md-typeset .md-button:hover { background: var(--kh-sky); border-color: var(--kh-sky); color: #ffffff; }
+/* The footer always draws over the sidebar, opaque, so a sidebar taller than the space left
+   above the footer is hidden behind it rather than showing through */
+.md-footer { position: relative; z-index: 5; }
+.md-footer { background-color: #0f172a; }
+.md-footer-meta { background-color: #0b1222; }
+
