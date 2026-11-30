@@ -29,7 +29,9 @@ jobs:
           python -m pip install -e ".[docs,terrain]"
           python -m playwright install --with-deps chromium
       - name: Draw the maps
-        # Examples whose data is not in the repository keep their committed pictures
+        # Examples whose data is not in the repository keep their committed pictures;
+        # a map that will not load also keeps its picture instead of stopping the publish
+        continue-on-error: true
         run: python tools/make_screenshots.py --redraw
       - name: Build
         run: mkdocs build --strict
