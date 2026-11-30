@@ -22,6 +22,7 @@ data/processed/khartoum_*.gpkg
 # Exported maps
 *.html
 !docs/*.html
+!overrides/*.html
 
 # OS
 .DS_Store

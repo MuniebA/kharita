@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {#- Icon for phones and tablets that save the site to their home screen -#}
+  <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
+  {#- The picture and text shown when a page is shared on social sites and chats -#}
+  {%- set title = page.meta.title if page.meta and page.meta.title else page.title -%}
+  {%- set description = page.meta.description if page.meta and page.meta.description else config.site_description -%}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{% if page.is_homepage %}{{ config.site_name }}: {{ title | striptags }}{% else %}{{ title | striptags }} - {{ config.site_name }}{% endif %}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  {#- The name Google shows for the site in search results -#}
+  {%- if page.is_homepage %}
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebSite", "name": "kharita", "alternateName": ["kharita.space"], "url": "{{ config.site_url }}"}
+  </script>
+  {%- endif %}
+{% endblock %}

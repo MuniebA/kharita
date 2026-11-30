@@ -1,4 +1,5 @@
 ---
+title: Designed maps for Python from one style string
 hide:
   - navigation
 ---

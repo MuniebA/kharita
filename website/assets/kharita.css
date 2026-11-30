@@ -104,3 +104,5 @@
 .md-footer { background-color: #0f172a; }
 .md-footer-meta { background-color: #0b1222; }
 
+/* The logo in the header, a little larger than the theme default */
+.md-header__button.md-logo img, .md-header__button.md-logo svg { height: 1.6rem; width: 1.6rem; border-radius: 0.35rem; }
