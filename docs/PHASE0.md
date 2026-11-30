@@ -48,6 +48,12 @@ py -3.12 -m venv .venv
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
+```cmd
+
+.\.venv\Scripts\activate.bat
+
+
+```
 
 If `Activate.ps1` is blocked, run this once and try again:
 
@@ -72,7 +78,7 @@ Expected: `All checks passed!` and `9 passed`. A few warnings are fine.
 git init -b main
 git add .
 git commit -m "Phase 0: project skeleton, palette data, fixtures, CI"
-git remote add origin https://github.com/YOUR-USERNAME/kharita.git
+git remote add origin https://github.com/MuniebA/kharita.git
 git push -u origin main
 ```
 

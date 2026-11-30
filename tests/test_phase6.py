@@ -375,3 +375,15 @@ def test_compare_needs_two_maps(polygons):
         kh.compare(kh.map(polygons, "fill-[pop]"))
     with pytest.raises(TypeError, match="kh.Map"):
         kh.compare(kh.map(polygons, "fill-[pop]"), "not a map")
+
+
+# Phase 6c: overlays in JupyterLab
+
+def test_frame_pins_every_child_to_one_cell(polygons):
+    # JupyterLab wraps the map, so the cell is set by a CSS rule on the frame, not per child
+    from kharita.maps import FRAME_CLASS
+
+    box = kh.map(polygons, "fill-[pop]", title="t").widget()
+    css, grid = box.children
+    assert FRAME_CLASS in grid._dom_classes
+    assert f".{FRAME_CLASS}>*{{grid-area:1 / 1 / 2 / 2" in css.value

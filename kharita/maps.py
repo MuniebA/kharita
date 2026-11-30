@@ -267,11 +267,14 @@ class Map:
             card.add_class("kh-overlay")
             card.add_class(f"kh-overlay-{corner}")
             cards.append(card)
+        # Every direct child shares the one cell, even when the notebook wraps the map (JupyterLab)
+        rules.append(f".{FRAME_CLASS}>*{{grid-area:1 / 1 / 2 / 2;min-width:0}}")
         css = w.HTML(f"<style>{''.join(rules)}</style>")
         m.layout = w.Layout(grid_area="1 / 1 / 2 / 2")
         height = f"{self.height}px" if isinstance(self.height, int) else self.height
         grid = w.GridBox([m, *cards], layout=w.Layout(grid_template_columns="1fr",
                                                        grid_template_rows=height, width="100%"))
+        grid.add_class(FRAME_CLASS)
         return w.VBox([css, grid])
 
     def _ipython_display_(self) -> None:
@@ -300,6 +303,7 @@ class Map:
 
 
 LABEL_LIMIT = 5000
+FRAME_CLASS = "kh-frame"
 
 
 def _label_text(values) -> list:

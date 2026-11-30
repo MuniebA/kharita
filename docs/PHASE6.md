@@ -1,6 +1,6 @@
 # Phase 6: Symbols, labels, contours and the gallery
 
-**Status:** 6a and 6b passed on the laptop; 6c built 13 Nov 2026, 883 tests passing. Phase 6 closes once `notebooks/06c_gallery_check.ipynb` passes. Phase 7 (release) next.
+**Status:** 6a, 6b and 6c passed on the laptop (6c on 30 Nov 2026), 884 tests passing. Phase 6 closes once the JupyterLab overlay fix is confirmed. Phase 7 (release) next.
 
 ## Goal
 
@@ -90,7 +90,7 @@ Munieb's question about the yellow box near Jebel Marra corrected an earlier fin
 | 01 Sudan by state | Print choropleth, dark 3D, circles over colour, quantiles beside equal intervals | 2008 census; names from geoBoundaries (OCHA, CC BY 3.0 IGO) |
 | 02 Central Khartoum | Roads by class and rank, street names, buildings at true height, streets over imagery | Overture Maps |
 | 03 Earthquakes | Circles by strength, colour by depth class, labels, glow | USGS feed, public domain |
-| 04 Food insecurity | IPC phase per state by the 20% rule with the official colours; share in Phase 3 or worse | IPC via HDX (manual download) |
+| 04 Food insecurity | IPC phase per state by the 20% rule with the official colours; share in Phase 3 or worse | IPC via HDX |
 | 05 US unemployment | County choropleth, classes around the national rate, quantiles beside fixed breaks | BLS and Census via plotly/datasets |
 | 06 Power plants | 35,000 points, fixed fuel colours, sized by capacity; Sudan's plants on imagery | Global Power Plant Database, WRI, CC BY 4.0 |
 | 07 Jebel Marra in relief | Topographic map, imagery side by side, detail levels, coloured contours over relief | Mapzen Terrain Tiles; Sentinel-2 cloudless |
@@ -98,11 +98,17 @@ Munieb's question about the yellow box near Jebel Marra corrected an earlier fin
 ## Decisions (6c)
 
 - Examples live in `examples/`, separate from the phase check notebooks, so the README can link to them and they ship as documentation.
-- Each example downloads into `data/raw/` once and reuses the copy. Only the IPC data needs a manual download, because HDX files are not at stable URLs.
+- Each example downloads into `data/raw/` once and reuses the copy. HDX file links change with each IPC update, so example 04 asks HDX's open API for the current link of `ipc_sdn_level1_long_latest.csv` (state totals, latest analysis), falling back to the area file; if HDX cannot be reached it says which file to download by hand. The file format was checked against the test fixtures of OCHA's HDX IPC scraper, and the computed share in Phase 3 or worse matched the file's own 3+ figures.
 - IPC states are classified by the IPC's 20% rule: the most severe phase that at least 20% of people are in, counting worse phases ([FEWS NET](https://fews.net/about/integrated-phase-classification)). The notebook says this is a simplification: Famine also needs malnutrition and mortality evidence, and IPC classifies smaller areas than states.
 - The US diverging map uses breaks set by hand around 4.9%. `scheme-div` makes classes symmetric around the centre, which on skewed data like unemployment leaves classes with negative rates and puts 90% of counties in the middle.
 - Earthquakes are sized by 10 to the power of half the magnitude, so a magnitude 7 circle is about 13 times as wide as a magnitude 2.5 one; sized by magnitude itself it would be less than twice as wide.
 - Tested here on real data for Sudan names, US counties and power plants; the USGS feed, IPC CSV and elevation tiles were not reachable from the build machine and were tested with stand-ins in their published shapes.
+
+## 6c check (`notebooks/06c_gallery_check.ipynb`)
+
+The runner reported all seven examples ok with no warnings, after example 04 was changed to download the IPC file through HDX's API. Every example, the README and the cheat sheet passed by eye in VS Code, and example 06 ran in Colab installed from GitHub, with the title card and legend in their corners.
+
+One failure: in JupyterLab, examples 01, 04 and 05 showed the title card and legend above the map instead of over it. JupyterLab wraps the Lonboard map in an extra element, so the map never received the grid position the cards share, and the grid pushed it to a second row. Fixed by a CSS rule on the frame (`.kh-frame>*`) that puts every direct child in the same cell whatever wraps it. Reproduced and checked in JupyterLab 4.6 with ipywidgets 8.1: before, the map's grid area was `auto`; after, the map and both cards sit in cell 1 / 1. Needs a check on the laptop.
 
 ## Known issues
 
