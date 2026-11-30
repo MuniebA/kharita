@@ -1,9 +1,19 @@
 """MkDocs hooks for the kharita site, registered in mkdocs.yml."""
 
+import html
 import re
 from pathlib import Path
 
 LIVE = re.compile(r'<a class="kh-live" href="([^"]+)">Open live map</a>')
+LEAD = re.compile(r'<p class="kh-lead">(.*?)</p>', re.S)
+
+
+def on_page_markdown(markdown, page, **kwargs):
+    # Each page's search-result description is its lead sentence, unless the page sets one
+    if "description" not in page.meta and (lead := LEAD.search(markdown)):
+        text = re.sub(r"<[^>]+>|`", "", lead.group(1))
+        page.meta["description"] = html.unescape(" ".join(text.split()))
+    return markdown
 
 
 def on_post_build(config, **kwargs):

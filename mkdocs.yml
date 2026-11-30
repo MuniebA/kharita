@@ -1,5 +1,5 @@
 site_name: kharita
-site_description: Classified, legended, designed maps for Python from one style string, on Lonboard
+site_description: kharita is a Python library for designed, classified and legended Lonboard maps from one Tailwind-style string.
 site_url: https://kharita.space/
 repo_url: https://github.com/MuniebA/kharita
 repo_name: MuniebA/kharita
