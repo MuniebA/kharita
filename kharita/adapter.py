@@ -1,6 +1,7 @@
 """Turns a GeoDataFrame and a style into Lonboard layers."""
 
 import warnings
+import weakref
 
 import numpy as np
 import pandas as pd
@@ -182,6 +183,44 @@ def _point_layer(sub, spec, b: Bound, rows):
     return ScatterplotLayer.from_geopandas(sub, **kw)
 
 
+# The whole Web Mercator world, the outside a mask covers
+WORLD = (-180.0, -85.05, 180.0, 85.05)
+# Mask layers, so the map view fits the data rather than the whole world
+MASKS: weakref.WeakSet = weakref.WeakSet()
+
+
+def _mask_pieces(shapes) -> list:
+    """The world outside some shapes as simple pieces: four bands and a local box with holes.
+
+    One world-sized polygon with a small hole breaks WebGL triangulation (a diagonal band and
+    no hole), so the hole sits in a box a little larger than the shapes.
+    """
+    import shapely
+
+    x0, y0, x1, y1 = shapely.total_bounds(shapes)
+    pad = max(x1 - x0, y1 - y0, 0.01)
+    bx0, by0 = max(x0 - pad, WORLD[0]), max(y0 - pad, WORLD[1])
+    bx1, by1 = min(x1 + pad, WORLD[2]), min(y1 + pad, WORLD[3])
+    pieces = [shapely.box(bx0, by0, bx1, by1).difference(shapely.union_all(shapes)),
+              shapely.box(WORLD[0], by1, WORLD[2], WORLD[3]),
+              shapely.box(WORLD[0], WORLD[1], WORLD[2], by0),
+              shapely.box(WORLD[0], by0, bx0, by1),
+              shapely.box(bx1, by0, WORLD[2], by1)]
+    return [p for p in pieces if not p.is_empty and p.area > 0]
+
+
+def _mask_layer(sub, spec):
+    # The world with this layer's shapes cut out, filled with the mask colour
+    import geopandas as gpd
+    from lonboard import PolygonLayer
+
+    pieces = gpd.GeoDataFrame(geometry=_mask_pieces(sub.geometry.values), crs=4326)
+    layer = PolygonLayer.from_geopandas(pieces, get_fill_color=list(spec.mask), stroked=False,
+                                        pickable=False)
+    MASKS.add(layer)
+    return layer
+
+
 def _halo_layers(sub, spec, kind: str, b: Bound, rows) -> list:
     # Faint wide bands drawn under the layer: along outlines, lines or around points
     from lonboard import PathLayer, ScatterplotLayer
@@ -240,6 +279,10 @@ def build(gdf, style, colors: dict | None = None, order: list | None = None) -> 
             _warn("dash- applies to lines and outlines; point outlines stay solid.")
         rows = np.flatnonzero(mask)
         sub = _subset(gdf, rows, tooltip)
+        if spec.mask is not None and kind != "polygons":
+            _warn("mask- needs polygons to cut out; it is ignored for lines and points.")
+        if spec.mask is not None and kind == "polygons":
+            layers.append(_mask_layer(sub, spec))
         if spec.halo is not None:
             layers.extend(_halo_layers(sub, spec, kind, b, rows))
         layers.append(builder(sub, spec, b, rows))

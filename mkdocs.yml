@@ -1,0 +1,109 @@
+site_name: kharita
+site_description: Classified, legended, designed maps for Python from one style string, on Lonboard
+site_url: https://muniebA.github.io/kharita/
+repo_url: https://github.com/MuniebA/kharita
+repo_name: MuniebA/kharita
+docs_dir: website
+edit_uri: edit/main/website/
+
+theme:
+  name: material
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+
+extra_css:
+  - assets/kharita.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: getting-started/installation.md
+      - Your first map: getting-started/first-map.md
+      - Core concepts: getting-started/concepts.md
+      - Notebooks and export: getting-started/notebooks.md
+  - Colour:
+      - Colour palette: colour/palette.md
+      - Ramps: colour/ramps.md
+      - Your own colours: colour/custom.md
+      - Standard palettes: colour/standards.md
+      - Accessibility: colour/accessibility.md
+  - Styling data:
+      - Fill and opacity: styling/fill.md
+      - Stroke and lines: styling/stroke.md
+      - Classification: styling/classification.md
+      - Circles by size: styling/size.md
+      - Halo, glow and mask: styling/effects.md
+      - Labels: styling/labels.md
+      - Tooltips: styling/tooltips.md
+      - 3D: styling/3d.md
+  - Title and legend:
+      - Titles: frame/titles.md
+      - Legends: frame/legends.md
+      - Card styles: frame/cards.md
+      - Shapes and side by side: frame/shapes.md
+  - Basemaps:
+      - Basemaps and themes: basemaps/themes.md
+      - Relief and buildings: basemaps/relief.md
+      - Map elements: basemaps/elements.md
+      - Satellite imagery: basemaps/satellite.md
+  - Terrain:
+      - Contours: terrain/contours.md
+  - Gallery:
+      - What you can build: gallery/what-you-can-build.md
+      - Examples: gallery/examples.md
+      - Design recipes: gallery/recipes.md
+  - Reference:
+      - Cheat sheet: reference/cheatsheet.md
+      - Presets and reuse: reference/presets.md
+      - API: reference/api.md
+      - Errors and fixes: reference/errors.md
+      - FAQ: reference/faq.md
+      - What kharita is not for: reference/not-for.md
+  - Project:
+      - Roadmap: project/roadmap.md
+      - Credits and licences: project/credits.md
+      - Changelog: project/changelog.md

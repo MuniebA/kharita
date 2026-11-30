@@ -272,6 +272,8 @@ def explain(style: str) -> Explanation:
         rows.append(("extrude", f"data: {s.extrude_by}{top}", src("extrude")))
     if s.halo is not None:
         rows.append(("halo", _rgba(s.halo), src("halo")))
+    if s.mask is not None:
+        rows.append(("mask", f"outside the polygons, {_rgba(s.mask)}", src("mask")))
     if s.theme:
         rows.append(("theme", s.theme, src("theme")))
     basemap = s.basemap or s.theme or ("paper" if s.relief or s.buildings else "light")

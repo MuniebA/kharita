@@ -9,7 +9,8 @@ from kharita.registry import BUILTIN_PRESETS, UTILITIES
 # Sections in reading order; every utility must sit in one
 GROUPS = {
     "Colour by data": ("fill", "stroke", "ramp", "scheme", "null"),
-    "Size, lines and opacity": ("size", "width", "dash", "opacity", "highlight", "halo", "glow"),
+    "Size, lines and opacity": ("size", "width", "dash", "opacity", "highlight", "halo", "glow",
+                                "mask"),
     "Labels, hover and legend": ("label", "tooltip", "legend"),
     "3D": ("extrude",),
     "Basemap": ("basemap", "theme", "relief", "buildings", "labels"),

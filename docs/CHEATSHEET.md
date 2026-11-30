@@ -31,6 +31,7 @@ Colours are Tailwind shades (`teal-600`), `white`, `black`, `transparent` or hex
 | `highlight-<colour>` | Colour of the feature under the mouse | `highlight-amber-400`, `highlight-amber-400/80` |
 | `halo-<colour>` | A soft glow around outlines, lines or points | `halo-cyan-300`, `halo-white/60` |
 | `glow` | Colours add up where features overlap; for dark basemaps | `glow` |
+| `mask-<colour>` | Cover everything outside this layer's polygons, to spotlight a site | `mask-white/80`, `mask-slate-950/60` |
 
 ## Labels, hover and legend
 
@@ -38,7 +39,7 @@ Colours are Tailwind shades (`teal-600`), `white`, `black`, `transparent` or hex
 | --- | --- | --- |
 | `label-[<col>]` | Your own labels from a column, placed by the map so they never overlap; needs a kharita basemap | `label-[name]`, `label-['state name']` |
 | `tooltip-[<col>,<col>]` | Columns shown when hovering | `tooltip-[name]`, `tooltip-[name,pop]`, `tooltip-['a,b',pop]` |
-| `legend-none` `legend-tl` `legend-tr` `legend-bl` `legend-br` | Hide the legend or choose its corner | `legend-none`, `legend-br`, `legend-tl` |
+| `legend-none` `legend-<tl\|tc\|tr\|ml\|mr\|bl\|bc\|br>` `legend-below` | Hide the legend or choose where it sits: a corner, an edge centre, or below the map | `legend-none`, `legend-br`, `legend-tc` |
 
 ## 3D
 
@@ -50,8 +51,8 @@ Colours are Tailwind shades (`teal-600`), `white`, `black`, `transparent` or hex
 
 | Utility | Does | Examples |
 | --- | --- | --- |
-| `basemap-<name>` | Basemap: light, dark, fiord, paper, midnight, mono, neon, topo, muted, satellite, hybrid, terrain, none | `basemap-light`, `basemap-dark`, `basemap-fiord` |
-| `theme-<name>` | Basemap and default ramp together: paper, midnight, mono, neon, topo, satellite, hybrid, or one added with kh.theme | `theme-paper`, `theme-midnight`, `theme-mono` |
+| `basemap-<name>` | Basemap: light, dark, fiord, paper, midnight, mono, neon, topo, muted, silver, charcoal, ink, poster, satellite, hybrid, terrain, none | `basemap-light`, `basemap-dark`, `basemap-fiord` |
+| `theme-<name>` | Basemap and default ramp together: paper, midnight, mono, neon, topo, silver, charcoal, ink, poster, satellite, hybrid, or one added with kh.theme | `theme-paper`, `theme-midnight`, `theme-mono` |
 | `relief-soft` `relief-sharp` `relief-tint` `relief-steps` | Shaded terrain under a kharita basemap | `relief-soft`, `relief-sharp`, `relief-tint` |
 | `buildings-flat` `buildings-3d` `buildings-none` `buildings-<colour>` | Basemap building footprints from zoom 13, and their colour | `buildings-flat`, `buildings-3d`, `buildings-none` |
 | `labels-none` `labels-<colour>` | Hide or recolour the place labels of a kharita basemap | `labels-none`, `labels-slate-700` |
@@ -77,11 +78,11 @@ Colours are Tailwind shades (`teal-600`), `white`, `black`, `transparent` or hex
 
 ## Basemaps
 
-Hosted: `light`, `dark`, `fiord`. Themes kharita can recolour: `paper`, `midnight`, `mono`, `neon`, `topo`, `muted`, `satellite`, `hybrid`. All names: `light`, `dark`, `fiord`, `paper`, `midnight`, `mono`, `neon`, `topo`, `muted`, `satellite`, `hybrid`, `terrain`, `none`.
+Hosted: `light`, `dark`, `fiord`. Themes kharita can recolour: `paper`, `midnight`, `mono`, `neon`, `topo`, `muted`, `silver`, `charcoal`, `ink`, `poster`, `satellite`, `hybrid`. All names: `light`, `dark`, `fiord`, `paper`, `midnight`, `mono`, `neon`, `topo`, `muted`, `silver`, `charcoal`, `ink`, `poster`, `satellite`, `hybrid`, `terrain`, `none`.
 
 ## Ramps
 
-160 named ramps plus every Tailwind family (`ramp-teal`), two families (`ramp-teal-rose`) and your own stops (`ramp-[sky-100,indigo-500]`). Browse them with `kh.ramps()`.
+171 named ramps plus every Tailwind family (`ramp-teal`), two families (`ramp-teal-rose`) and your own stops (`ramp-[sky-100,indigo-500]`). Browse them with `kh.ramps()`.
 
 ## Presets
 
@@ -107,7 +108,7 @@ Hosted: `light`, `dark`, `fiord`. Themes kharita can recolour: `paper`, `midnigh
 | `kh.imagery(source=2016, attribution=None, max_zoom=14)` | Choose the imagery for basemap-satellite and basemap-hybrid. |
 | `kh.layer(gdf, style, colors=None, order=None)` | Native Lonboard layers for a style: one per geometry type present. |
 | `kh.legend(gdf, style, dark=False, colors=None, order=None, **options)` | The legend HTML for a style on its own, for use with your own Lonboard map. |
-| `kh.map(gdf, style, legend=None, basemap=None, height=500, title=None, subtitle=None, source=None, colors=None, order=None)` | One GeoDataFrame, one style, one map; title, subtitle and source draw the title card. |
+| `kh.map(gdf, style, legend=None, basemap=None, height=500, title=None, subtitle=None, source=None, colors=None, order=None, kicker=None, title_style=None, legend_style=None, shape=None, backdrop=None)` | One GeoDataFrame, one style, one map; title, subtitle and source draw the title card. |
 | `kh.palette(name, colors, kind='sequential')` | Register your own ramp, then use it as ramp-<name>. |
 | `kh.parse(style)` | Compile a style string to a StyleSpec, raising StyleSyntaxError on any problem. |
 | `kh.ramps(kind=None, search=None, source=None, checks=True)` | Every ramp as a swatch strip; filter by kind, a word in the name, or source. |

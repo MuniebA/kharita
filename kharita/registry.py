@@ -207,6 +207,10 @@ def _halo(b, rest: str) -> None:
     b.set("halo", halo=parse_color(rest))
 
 
+def _mask(b, rest: str) -> None:
+    b.set("mask", mask=parse_color(rest))
+
+
 def _glow(b, rest: str) -> None:
     if rest:
         raise ValueError("glow takes no value; write it on its own as glow.")
@@ -219,7 +223,7 @@ def _legend(b, rest: str) -> None:
     elif rest in LEGEND_POSITIONS:
         b.set("legend", legend_position=rest)
     else:
-        raise ValueError(f"Use legend-none or a corner: {', '.join(LEGEND_POSITIONS)}.")
+        raise ValueError(f"Use legend-none or a position: {', '.join(LEGEND_POSITIONS)}.")
 
 
 def _tooltip(b, rest: str) -> None:
@@ -293,15 +297,15 @@ UTILITIES: dict[str, Utility] = {
                 ("highlight-amber-400", "highlight-amber-400/80"), ("highlight-amber",),
                 _highlight),
         Utility("basemap", "basemap-<name>",
-                "Basemap: light, dark, fiord, paper, midnight, mono, neon, topo, muted, satellite, "
-                "hybrid, terrain, none",
+                "Basemap: light, dark, fiord, paper, midnight, mono, neon, topo, muted, silver, "
+                "charcoal, ink, poster, satellite, hybrid, terrain, none",
                 ("basemap-light", "basemap-dark", "basemap-fiord", "basemap-paper",
                  "basemap-midnight", "basemap-satellite", "basemap-hybrid", "basemap-terrain",
                  "basemap-none"), ("basemap-google",),
                 _basemap),
         Utility("theme", "theme-<name>",
-                "Basemap and default ramp together: paper, midnight, mono, neon, topo, satellite, "
-                "hybrid, or one added with kh.theme",
+                "Basemap and default ramp together: paper, midnight, mono, neon, topo, silver, "
+                "charcoal, ink, poster, satellite, hybrid, or one added with kh.theme",
                 ("theme-paper", "theme-midnight", "theme-mono", "theme-neon", "theme-topo",
                  "theme-hybrid"), ("theme-blue",),
                 _theme),
@@ -325,11 +329,16 @@ UTILITIES: dict[str, Utility] = {
                 ("labels-none", "labels-slate-700"), ("labels-big",), _labels),
         Utility("halo", "halo-<colour>", "A soft glow around outlines, lines or points",
                 ("halo-cyan-300", "halo-white/60"), ("halo-cyan",), _halo),
+        Utility("mask", "mask-<colour>",
+                "Cover everything outside this layer's polygons, to spotlight a site",
+                ("mask-white/80", "mask-slate-950/60"), ("mask-whte",), _mask),
         Utility("glow", "glow", "Colours add up where features overlap; for dark basemaps",
                 ("glow",), ("glow-max",), _glow, bare=True),
-        Utility("legend", "legend-none | legend-tl | legend-tr | legend-bl | legend-br",
-                "Hide the legend or choose its corner",
-                ("legend-none", "legend-br", "legend-tl"), ("legend-top",), _legend),
+        Utility("legend", "legend-none | legend-<tl|tc|tr|ml|mr|bl|bc|br> | legend-below",
+                "Hide the legend or choose where it sits: a corner, an edge centre, or below "
+                "the map",
+                ("legend-none", "legend-br", "legend-tc", "legend-below"), ("legend-top",),
+                _legend),
         Utility("tooltip", "tooltip-[<col>,<col>]", "Columns shown when hovering",
                 ("tooltip-[name]", "tooltip-[name,pop]", "tooltip-['a,b',pop]"),
                 ("tooltip-[name,name]", "tooltip-name", "tooltip-[]"),

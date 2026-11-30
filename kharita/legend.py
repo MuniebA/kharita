@@ -1,19 +1,23 @@
 """Builds self-contained HTML legends from a Scale."""
 
+import re
 from dataclasses import replace
 from html import escape
 
 import numpy as np
 
+from kharita.cards import FAMILIES, CardStyle, box_css, font_link, type_css
 from kharita.classify import Scale, _decimals, fmt_number
 
 LIGHT = {"bg": "#ffffffee", "ink": "#111827", "quiet": "#6b7280", "line": "#00000022"}
 DARK = {"bg": "#111827e6", "ink": "#f9fafb", "quiet": "#9ca3af", "line": "#ffffff33"}
 SWATCH_BORDER = {"light": "#0000001f", "dark": "#ffffff40"}
-LEGEND_OPTIONS = {"title", "fmt", "labels", "note", "style"}
+LEGEND_OPTIONS = {"title", "fmt", "labels", "note", "style", "counts"}
 LEGEND_STYLES = ("list", "bar")
 FONT = "system-ui,-apple-system,Segoe UI,Roboto,sans-serif"
 THREE_D_NOTE = "3D shading darkens colours slightly."
+# Colour of *accent* words in titles when the card sets none
+ACCENT = {"light": "#e2694d", "dark": "#f0937a"}
 
 
 def _rgba_css(c) -> str:
@@ -113,7 +117,8 @@ def _edge_ticks(texts: list[str], quiet: str) -> str:
 
 
 def legend_block(scale: Scale, title=None, fmt=None, labels=None, note=None, style="list",
-                 dark: bool = False, notes: tuple[str, ...] = ()) -> str:
+                 dark: bool = False, notes: tuple[str, ...] = (), counts: bool = True,
+                 row: bool = False) -> str:
     """One layer's legend: a list of classes with counts, a bar, or a gradient for scheme-linear."""
     t = DARK if dark else LIGHT
     border = SWATCH_BORDER["dark" if dark else "light"]
@@ -134,11 +139,14 @@ def legend_block(scale: Scale, title=None, fmt=None, labels=None, note=None, sty
                              f"{what}.")
         scale = replace(scale, labels=tuple(labels))
 
-    def row(color_css: str, text: str, count) -> str:
+    def item(color_css: str, text: str, count) -> str:
         right = (f'<span style="color:{t["quiet"]};font-variant-numeric:tabular-nums">'
-                 f"{count:,}</span>") if count is not None else ""
+                 f"{count:,}</span>") if count is not None and counts and not row else ""
+        # In a row legend each class sits inline, like a caption under the map
+        box = ("display:inline-flex;align-items:center;gap:6px;margin:2px 14px 2px 0" if row
+               else "display:flex;align-items:center;gap:8px;margin:3px 0")
         return (
-            '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">'
+            f'<div style="{box}">'
             '<span style="flex:none;width:14px;height:14px;border-radius:3px;'
             f'background:{color_css};border:1px solid {border}"></span>'
             f'<span style="flex:1">{escape(text)}</span>{right}</div>'
@@ -162,12 +170,18 @@ def legend_block(scale: Scale, title=None, fmt=None, labels=None, note=None, sty
                 texts = [compact(x) for x in scale.edges]
             body = bar + _edge_ticks(texts, t["quiet"])
     else:
-        body = "".join(row(c, lab, n) for c, lab, n in zip(scale.colors, scale.labels,
-                                                             scale.counts, strict=True))
+        body = "".join(item(c, lab, n) for c, lab, n in zip(scale.colors, scale.labels,
+                                                              scale.counts, strict=True))
     if scale.null_count:
         count = scale.null_count if style == "list" and scale.kind != "continuous" else None
         gap = "" if style == "list" and scale.kind != "continuous" else "margin-top:6px"
-        body += f'<div style="{gap}">{row(_rgba_css(scale.null_color), "No data", count)}</div>'
+        if row:
+            body += item(_rgba_css(scale.null_color), "No data", None)
+        else:
+            missing = item(_rgba_css(scale.null_color), "No data", count)
+            body += f'<div style="{gap}">{missing}</div>'
+    if row:
+        body = f'<div style="display:flex;flex-wrap:wrap">{body}</div>'
     heading = escape(str(title if title is not None else scale.label))
     foot_lines = [str(note)] if note else []
     foot_lines += list(notes)
@@ -270,36 +284,60 @@ def width_block(label: str, top: float, widest: float, fmt=None, dark: bool = Fa
     )
 
 
-def frame_card(title=None, subtitle=None, source=None, dark: bool = False) -> str:
-    """The title card: title, subtitle and a source line."""
-    if not (title or subtitle or source):
+def _accented(text: str, colour: str) -> str:
+    # Escape the title, then colour each *word* the way editorial titles highlight one phrase
+    return re.sub(r"\*(.+?)\*", rf'<span style="color:{colour}">\1</span>', escape(text))
+
+
+def frame_card(title=None, subtitle=None, source=None, dark: bool = False,
+               card: CardStyle | None = None, kicker=None) -> str:
+    """The title card: an optional kicker line, the title, subtitle and a source line."""
+    if not (title or subtitle or source or kicker):
         return ""
+    card = card or CardStyle()
     t = DARK if dark else LIGHT
+    accent = card.accent or ACCENT["dark" if dark else "light"]
+    quiet = card.color or t["quiet"]
+    size = card.size or 17
     parts = []
+    if kicker:
+        dot = (f'<span style="display:inline-block;width:6px;height:6px;border-radius:50%;'
+               f'background:{accent};margin-right:7px;vertical-align:middle"></span>')
+        parts.append(f'<div style="font:500 11px/1.4 {FAMILIES["mono"]};letter-spacing:0.12em;'
+                     f'text-transform:uppercase;color:{quiet};margin-bottom:6px">'
+                     f"{dot}{escape(str(kicker))}</div>")
     if title:
-        parts.append(f'<div style="font-size:17px;font-weight:650;line-height:1.25;'
-                     f'letter-spacing:-0.01em">{escape(str(title))}</div>')
+        extra = type_css(card)
+        spacing = "" if card.tracking else ";letter-spacing:-0.01em"
+        parts.append(f'<div style="font-size:{size}px;font-weight:{card.weight or 650};'
+                     f'line-height:1.15{spacing}{";" + extra if extra else ""}">'
+                     f"{_accented(str(title), accent)}</div>")
     if subtitle:
-        parts.append(f'<div style="margin-top:3px;color:{t["quiet"]};font-size:12.5px">'
+        parts.append(f'<div style="margin-top:4px;color:{quiet};'
+                     f'font-size:{max(12.5, round(size * 0.45, 1))}px">'
                      f"{escape(str(subtitle))}</div>")
     if source:
         rule = f"border-top:1px solid {t['line']};padding-top:5px;margin-top:7px" if (
             title or subtitle) else ""
-        parts.append(f'<div style="{rule};color:{t["quiet"]};font-size:10.5px">'
+        parts.append(f'<div style="{rule};color:{quiet};font-size:10.5px">'
                      f"Source: {escape(str(source))}</div>")
+    box = box_css(card, t["bg"], t["ink"], t["line"], "10px 14px", typography=False)
+    # Large editorial titles get room to run on one line
+    width = "" if card.width is not None else f";max-width:{340 if size <= 20 else 560}px"
     return (
-        f'<div class="kharita-frame" style="font:12px/1.35 {FONT};color:{t["ink"]};'
-        f'background:{t["bg"]};padding:10px 14px;border-radius:8px;'
-        f'box-shadow:0 1px 4px {t["line"]};max-width:340px">{"".join(parts)}</div>'
+        f'{font_link(card)}<div class="kharita-frame" style="font:12px/1.35 {FONT};{box}'
+        f'{width}">{"".join(parts)}</div>'
     )
 
 
-def legend_panel(blocks: list[str], dark: bool = False) -> str:
+def legend_panel(blocks: list[str], dark: bool = False, card: CardStyle | None = None) -> str:
     """Wrap one or more legend blocks in the floating card."""
+    card = card or CardStyle()
     t = DARK if dark else LIGHT
+    box = box_css(card, t["bg"], t["ink"], t["line"], "10px 12px 4px")
+    width = "" if card.width is not None or card.row else ";min-width:170px;max-width:260px"
+    size = f"font-size:{card.size}px;" if card.size else ""
     return (
-        f'<div class="kharita-legend" style="font:12px/1.35 {FONT};'
-        f'color:{t["ink"]};background:{t["bg"]};padding:10px 12px 4px;'
-        f'border-radius:8px;box-shadow:0 1px 4px {t["line"]};min-width:170px;max-width:260px">'
-        f'{"".join(blocks)}</div>'
+        f'{font_link(card)}<div class="kharita-legend" style="font:12px/1.35 {FONT};{size}{box}'
+        f'{width}">{"".join(blocks)}</div>'
     )

@@ -64,6 +64,8 @@ class Theme:
     tint: tuple[str, ...]
     labels: bool = True
     imagery: bool = False
+    # Colours mixed across basemap buildings, for the poster look; empty means one colour
+    building_mix: tuple[str, ...] = ()
 
 
 THEMES = {
@@ -91,6 +93,27 @@ THEMES = {
                    "#d9d8d3", "#e6e5e1", "#ebeae6", "#7a7a75", "#f1f1ef", "#55554f", "#ffffff",
                    "#e3e2dd", ("#f1f1ef", "#eae9e3", "#e1dfd6", "#d6d3c8", "#c9c5b8",
                                "#bab5a8", "#e8e7e3"), labels=False),
+    # Site report: pale, quiet grey so coloured analysis layers carry the page
+    "silver": Theme("silver", False, "#f5f5f4", "#e2e6e9", "#d5dbdf", "#eeefec", "#b5b5b2",
+                    "#d6d6d3", "#ffffff", "#fbfbfa", "#8b8b88", "#f5f5f4", "#9a9a97", "#ffffff",
+                    "#e7e7e5", ("#f5f5f4", "#eeeeec", "#e6e6e3", "#dcdcd9", "#d0d0cc", "#c2c2be",
+                                "#ededeb")),
+    # Dark urban morphology: charcoal ground, slate water, warm data on top
+    "charcoal": Theme("charcoal", True, "#121212", "#2b3a42", "#33464f", "#181818", "#4a4a48",
+                      "#2e2e2c", "#2a2a2a", "#202020", "#9c958a", "#121212", "#000000", "#5d5d5a",
+                      "#242424", ("#121212", "#1a1716", "#231d1b", "#2e2421", "#3b2c27",
+                                  "#4a352e", "#5b3f35")),
+    # Figure-ground: white ground, black buildings, aqua water, no labels
+    "ink": Theme("ink", False, "#ffffff", "#bfe3e0", "#a1d4d0", "#f4f4f2", "#9a9a9a", "#cfcfcf",
+                 "#d9d9d9", "#ececec", "#3a3a3a", "#ffffff", "#5a5a5a", "#ffffff", "#1a1a1a",
+                 ("#ffffff", "#f7f7f7", "#efefef", "#e5e5e5", "#d9d9d9", "#cccccc", "#f0f0f0"),
+                 labels=False),
+    # Poster: cream ground, light blue water, dark roads, buildings in a warm mix
+    "poster": Theme("poster", False, "#f1f4ce", "#94d5f0", "#7fc6e6", "#cfe5b8", "#7d7a5d",
+                    "#a9a684", "#2f2f2f", "#3c3c3c", "#3f3a2c", "#f1f4ce", "#7a6a4a", "#ffffff",
+                    "#e7714b", ("#f1f4ce", "#ebeec2", "#e3e6b4", "#d9dba5", "#cccd95", "#bebe85",
+                                "#f4f6dc"), labels=False,
+                    building_mix=("#c4273c", "#e7714b", "#f4a259", "#ffc757", "#7a3637")),
     "satellite": Theme("satellite", True, "#10140f", "#10140f", "#7dd3fc", "#10140f", "#ffffff",
                        "#d4d4d4", "#fde68a", "#ffffff", "#ffffff", "#111111", "#000000",
                        "#ffffff", "#e5e5e5", ("#fdfcf8", "#f6f0dc", "#eee2bf", "#e4d0a2",
@@ -275,19 +298,30 @@ def _imagery_layers(t: Theme) -> list[dict]:
     return layers
 
 
+def _building_colour(t: Theme):
+    # One colour, or a mix picked by each building's height so neighbours differ
+    if not t.building_mix:
+        return t.building
+    pick = ["%", ["round", ["*", ["coalesce", ["get", "render_height"], 0], 7]],
+            len(t.building_mix)]
+    cases = [v for i, c in enumerate(t.building_mix) for v in (i, c)]
+    return ["match", pick, *cases, t.building_mix[0]]
+
+
 def _building_layer(t: Theme, buildings: str) -> list[dict]:
     # Footprints from zoom 13, or extruded to their mapped height
     src = {"source": "openmaptiles", "source-layer": "building", "minzoom": 13}
+    colour = _building_colour(t)
     if buildings == "none":
         return []
     if buildings == "3d":
         return [{"id": "buildings", "type": "fill-extrusion", **src,
-                 "paint": {"fill-extrusion-color": t.building,
+                 "paint": {"fill-extrusion-color": colour,
                            "fill-extrusion-height": ["coalesce", ["get", "render_height"], 6],
                            "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
                            "fill-extrusion-opacity": 0.85}}]
     return [{"id": "buildings", "type": "fill", **src,
-             "paint": {"fill-color": t.building, "fill-outline-color": t.boundary_minor,
+             "paint": {"fill-color": colour, "fill-outline-color": t.boundary_minor,
                        "fill-opacity": _zoom(13, 0, 14, 1)}}]
 
 

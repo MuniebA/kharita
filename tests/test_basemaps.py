@@ -158,5 +158,6 @@ def test_buildings_sit_under_labels():
 
 def test_basemap_name_tables():
     assert set(kb.HOSTED) == {"light", "dark", "fiord"}
-    assert {"midnight", "neon", "dark", "fiord", "satellite", "hybrid"} == set(kb.DARK_BASEMAPS)
+    dark = {"midnight", "neon", "dark", "fiord", "satellite", "hybrid", "charcoal"}
+    assert dark == set(kb.DARK_BASEMAPS)
     assert kb.resolve("terrain") == ("paper", "tint") and kb.resolve("mono") == ("mono", None)

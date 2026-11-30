@@ -36,12 +36,15 @@ Python 3.11 or newer. Maps show in Jupyter, JupyterLab and VS Code notebooks, an
 | Lines sized and dashed | `width-[rank] width-max-5 dash-4-2` |
 | Your own labels, never overlapping | `label-[name]` |
 | 3D | `extrude-[height_m]` |
-| A designed basemap | `theme-midnight`, `basemap-paper relief-tint`, `basemap-hybrid` |
+| A designed basemap | `theme-midnight`, `basemap-paper relief-tint`, `basemap-hybrid`, `theme-poster` |
+| Title and legend anywhere, styled | `title_style="top-center bg-white/80 font-serif text-3xl"` |
+| Spotlight a site, round poster | `mask-white/80`, `shape="circle"` |
 | Recolour the basemap itself | `water-sky-200 roads-none land-[#f5f5f4]` |
 | Hover | `tooltip-[name,pop]` |
 
 About 160 named colour ramps (ColorBrewer, matplotlib, Crameri, cmocean, CARTOColors, IPC, ESA WorldCover), every Tailwind colour, keyless basemaps from OpenFreeMap, shaded relief, Sentinel-2 satellite imagery, contour lines with `kh.contours()`, and linked side-by-side maps with `kh.compare()`.
 
+- [Documentation](https://munieba.github.io/kharita/): the full guide, in the style of the Tailwind docs (build it locally with `mkdocs serve`)
 - [Cheat sheet](docs/CHEATSHEET.md): every utility on one page
 - [Style grammar](docs/GRAMMAR.md): the full rules
 - [Gallery](examples/README.md): seven notebooks on open data, from earthquakes to Jebel Marra in relief
@@ -73,7 +76,7 @@ and then a legend, a title, missing values, a basemap that does not cover your d
 
 ## Status
 
-Pre-release (0.0.x). The style language, classification, legends, basemaps, labels, contours and imagery are built and tested (about 880 tests on Windows and Linux, Python 3.11 to 3.13). The style syntax may still change before 0.1.0. Bugs and confusing error messages are the most useful feedback.
+Pre-release (0.0.x). The style language, classification, legends, basemaps, labels, contours and imagery are built and tested (about 1,000 tests on Windows and Linux, Python 3.11 to 3.13). The style syntax may still change before 0.1.0. Bugs and confusing error messages are the most useful feedback.
 
 ## Credits
 
@@ -92,6 +95,15 @@ pytest
 ```
 
 After changing a utility, run `python tools/make_cheatsheet.py` to refresh the cheat sheet.
+
+The documentation site:
+
+```bash
+python -m pip install -e ".[docs]"
+playwright install chromium
+python tools/make_screenshots.py    # draws every docs map
+mkdocs serve                        # http://127.0.0.1:8000
+```
 
 ## Licence
 

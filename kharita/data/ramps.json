@@ -2372,5 +2372,146 @@
    "#f4f1ec"
   ],
   "alias": "terrain"
+ },
+ "skyline": {
+  "kind": "sequential",
+  "source": "kharita",
+  "colors": [
+   "#f6e3a1",
+   "#f3d78e",
+   "#eec07f",
+   "#e5a77c",
+   "#d98a83",
+   "#c06f99",
+   "#9b55b8",
+   "#7a3fd1"
+  ]
+ },
+ "pollen": {
+  "kind": "sequential",
+  "source": "kharita",
+  "colors": [
+   "#c9a6d6",
+   "#d6b9d6",
+   "#e3cfd2",
+   "#ecdfc6",
+   "#f1ecb5",
+   "#eef39a"
+  ]
+ },
+ "coral": {
+  "kind": "sequential",
+  "source": "kharita",
+  "colors": [
+   "#fde3e1",
+   "#f9c4c0",
+   "#f3aea9",
+   "#ee968f",
+   "#e97f78",
+   "#d64f47"
+  ]
+ },
+ "terracotta": {
+  "kind": "sequential",
+  "source": "kharita",
+  "colors": [
+   "#2a1517",
+   "#4a2328",
+   "#6e3236",
+   "#9a4c45",
+   "#c0725c",
+   "#dca07f",
+   "#f0cba6",
+   "#f7e4c8"
+  ]
+ },
+ "lilac": {
+  "kind": "sequential",
+  "source": "kharita",
+  "colors": [
+   "#ece8f7",
+   "#d1c7ec",
+   "#b7afd4",
+   "#9990c0",
+   "#857da5",
+   "#685f8c",
+   "#4d4473"
+  ]
+ },
+ "blush": {
+  "kind": "sequential",
+  "source": "kharita",
+  "colors": [
+   "#fbe4e8",
+   "#f6cdd3",
+   "#f6a5ab",
+   "#e08399",
+   "#b46d87",
+   "#8a5a6e",
+   "#614f56"
+  ]
+ },
+ "zoning": {
+  "kind": "categorical",
+  "source": "kharita",
+  "colors": [
+   "#a9d4f5",
+   "#f2e39a",
+   "#9fded3",
+   "#f0a6d8",
+   "#c7b9f0",
+   "#b8ecd0",
+   "#f4b6a0",
+   "#cfe2f8",
+   "#a5e4ef",
+   "#3f7d5c"
+  ]
+ },
+ "kiln": {
+  "kind": "categorical",
+  "source": "kharita",
+  "colors": [
+   "#e6d3ad",
+   "#d77a5f",
+   "#a1473c",
+   "#8da994",
+   "#6d89a8",
+   "#8e8475"
+  ]
+ },
+ "poster-warm": {
+  "kind": "categorical",
+  "source": "kharita",
+  "colors": [
+   "#c4273c",
+   "#e7714b",
+   "#f4a259",
+   "#ffc757",
+   "#7a3637"
+  ]
+ },
+ "poster-lemon": {
+  "kind": "categorical",
+  "source": "kharita",
+  "colors": [
+   "#fdfd45",
+   "#f6d16a",
+   "#f1da88",
+   "#e9c46a",
+   "#89a146",
+   "#737035"
+  ]
+ },
+ "poster-lagoon": {
+  "kind": "categorical",
+  "source": "kharita",
+  "colors": [
+   "#017e5e",
+   "#46643e",
+   "#f4db86",
+   "#f4cc67",
+   "#fcfd47",
+   "#978d54"
+  ]
  }
 }

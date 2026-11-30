@@ -16,8 +16,8 @@ Every utility on one page: [CHEATSHEET.md](CHEATSHEET.md). Worked examples: [exa
 
 | Function | Returns |
 | --- | --- |
-| `kh.map(gdf, style, legend=None, basemap=None, height=500, title=None, subtitle=None, source=None, colors=None, order=None)` | A `kh.Map`; shows itself in a notebook. `basemap=` takes any basemap name and overrides the style; `title`, `subtitle` and `source` draw the title card top left; `colors` and `order` fix category colours |
-| `kh.Map(basemap=None, height=500, title=None, subtitle=None, source=None).add(gdf, style, legend=None, colors=None, order=None)` | The same map, for several layers; `.to_html(path)` exports one HTML file |
+| `kh.map(gdf, style, legend=None, basemap=None, height=500, title=None, subtitle=None, source=None, colors=None, order=None, kicker=None, title_style=None, legend_style=None, shape=None, backdrop=None)` | A `kh.Map`; shows itself in a notebook. `basemap=` takes any basemap name and overrides the style; `title`, `subtitle`, `source` and `kicker` draw the title card; `title_style` and `legend_style` are card styles (below); `shape` is `"circle"` or `"rounded"`; `backdrop` is the colour around a shaped map; `colors` and `order` fix category colours |
+| `kh.Map(...same keywords...).add(gdf, style, legend=None, colors=None, order=None, legend_style=None)` | The same map, for several layers; `.to_html(path)` exports one HTML file |
 | `kh.layer(gdf, style)` | Native Lonboard layers, one per geometry type, for your own `lonboard.Map` |
 | `kh.legend(gdf, style, dark=False, **legend)` | The legend card as HTML |
 | `kh.bind(gdf, style)` | Colour and height arrays plus the `Scale` |
@@ -30,7 +30,7 @@ Every utility on one page: [CHEATSHEET.md](CHEATSHEET.md). Worked examples: [exa
 | `kh.palette(name, colors, kind="sequential")` | Registers your own ramp as `ramp-<name>` |
 | `kh.theme(name, base="paper", ramp=None, **elements)` | Registers your own theme as `theme-<name>` and `basemap-<name>` |
 
-`legend=` takes `title`, `fmt` (such as `"{:,.0f}"`), `labels` (one per class; for `scheme-linear`, two or three tick labels), `note`, and `style`: `"list"` (default, one row per class with counts) or `"bar"` (a compact bar with the class edges under it).
+`legend=` takes `title`, `fmt` (such as `"{:,.0f}"`), `labels` (one per class; for `scheme-linear`, two or three tick labels), `note`, `style`: `"list"` (default, one row per class with counts) or `"bar"` (a compact bar with the class edges under it), and `counts` (`False` hides the class counts).
 
 Only the geometry and the columns named in the style are sent to the map. Data without a CRS is refused; other CRSs are reprojected. Rows without geometry are skipped with a warning.
 
@@ -52,6 +52,7 @@ A colour is `<family>-<shade>` (22 families, shades 50 to 950), `white`, `black`
 | `dash-<on>-<off>`, `dash-<n>` | Dashed lines and outlines; lengths are in line widths | `dash-4-2` |
 | `label-[<col>]` | Your own labels, placed by the map so they never overlap: inside polygons, beside points, along lines. Needs a kharita basemap | `label-[name]` |
 | `opacity-<n>` | Whole-layer opacity, 0 to 100 | `opacity-80` |
+| `mask-<colour>` | Cover everything outside this layer's polygons, to spotlight a site; the layer's own outline still draws on top | `mask-white/80` |
 | `highlight-<colour>` | Colour of the feature under the mouse | `highlight-amber-400` |
 | `null-<colour>` | Colour for missing values (default `gray-300`) | `null-zinc-200` |
 
@@ -85,7 +86,7 @@ About 160 ramps by name. Run `kh.ramps()` to see them all as swatches, `kh.ramps
 | cmocean | `thermal`, `haline`, `deep`, `ice`, `rain`, `balance`, `topo` | MIT |
 | CARTOColors | `sunset`, `emrld`, `burg`, `temps`, `prism`, `bold`, `safe`; CARTO's Teal is `carto-teal` | CC BY 4.0 |
 | Standards | `ipc` (food security phases 1 to 5), `worldcover` (ESA land cover codes), `landuse` | Fixed colours per value |
-| kharita | `terrain`, `ndvi`, `aurora`, `ember` | MIT |
+| kharita | `terrain`, `ndvi`, `aurora`, `ember`; from the example 2 designs: `skyline`, `pollen`, `coral`, `terracotta`, `lilac`, `blush`, `zoning`, `kiln`, `poster-warm`, `poster-lemon`, `poster-lagoon` | MIT |
 | Friendly names | `heatwave` (blue to red, same as `rdbu-r`), `ocean`, `forest`, `desert`, `hypsometric` | As their target |
 
 Build a ramp from Tailwind colours:
@@ -119,13 +120,40 @@ Ramps with fewer stops than classes blend extra colours instead of repeating one
 | --- | --- | --- |
 | `basemap-<name>` | Basemap (see Design below) | `basemap-dark` |
 | `legend-none` | Hide this layer's legend | `legend-none` |
-| `legend-tl`, `legend-tr`, `legend-bl`, `legend-br` | Legend corner | `legend-br` |
+| `legend-tl`, `legend-tc`, `legend-tr`, `legend-ml`, `legend-mr`, `legend-bl`, `legend-bc`, `legend-br` | Legend corner or edge centre | `legend-tc` |
+| `legend-below` | Legend under the map, outside it | `legend-below` |
 
 Text such as legend titles, number formats and class labels goes in keyword arguments, not the style string:
 
 ```python
 kh.layer(states, "fill-[pop] scheme-q5", legend={"title": "Population", "fmt": "{:,.0f}", "labels": ["Low", "", "", "", "High"]})
 ```
+
+## Title and legend cards
+
+`title_style=` and `legend_style=` take a card style: Tailwind words for how the card looks and where it sits. Words not given keep the theme's look.
+
+```python
+kh.map(roads, "theme-silver stroke-[road_class] ramp-zoning width-[rank]",
+       title="Street *types.*", kicker="Layer 08: Streets",
+       title_style="above bg-transparent shadow-none p-0 font-serif text-5xl accent-[#e6745c]",
+       legend={"counts": False}, legend_style="below flex-row bg-transparent shadow-none p-0")
+```
+
+| Word | Meaning |
+| --- | --- |
+| `top-left`, `top-center`, `top-right`, `middle-left`, `middle-right`, `bottom-left`, `bottom-center`, `bottom-right` (or `tl`, `tc`, ...) | Where the card sits on the map |
+| `above`, `below` | Outside the map, over or under it |
+| `bg-<colour>`, `bg-blur` | Background, any kharita colour with `/opacity`; frosted glass |
+| `text-<colour>`, `text-xs` to `text-6xl`, `text-left`, `text-center`, `text-right` | Text colour, size (12 to 60 px), alignment |
+| `font-sans`, `font-serif`, `font-mono`, `font-[Google Font]` | Typeface; `font-[Playfair_Display]` loads it from Google Fonts (underscores for spaces) |
+| `font-thin` to `font-black`, `italic`, `uppercase`, `tracking-tight` to `tracking-widest` | Weight and type; on a title card these touch the title line only |
+| `rounded-none` to `rounded-full`, `border`, `border-<colour>`, `shadow-none` to `shadow-lg` | Corners, outline, shadow |
+| `p-<n>`, `w-<n>`, `opacity-<n>` | Padding and width in steps of 4 px; whole-card opacity 0 to 100 |
+| `accent-<colour>` | Colour of `*starred*` words in the title |
+| `flex-row` | Legend classes in one wrapping row, like a caption |
+
+A card style's position beats a `legend-` utility. In a map with several layers, the first `legend_style` wins.
 
 ## Design
 
@@ -141,6 +169,10 @@ Every basemap is keyless. Three are hosted by OpenFreeMap and used as they are; 
 | `basemap-mono` | Neutral greys | Theme |
 | `basemap-neon` | Dark violet | Theme |
 | `basemap-muted` | Pale, no labels | Theme |
+| `basemap-silver` | Quiet pale grey for site reports | Theme |
+| `basemap-charcoal` | Near black with slate water, for warm data | Theme |
+| `basemap-ink` | White ground, black buildings, no labels (figure-ground) | Theme |
+| `basemap-poster` | Cream ground, blue water, dark roads, buildings in a warm mix, no labels | Theme |
 | `basemap-topo` | Near-white, warm vegetation, red roads; made for contours | Theme |
 | `basemap-satellite` | Sentinel-2 cloudless imagery, no labels | Theme (imagery) |
 | `basemap-hybrid` | Imagery with roads, borders and labels | Theme (imagery) |
@@ -149,7 +181,7 @@ Every basemap is keyless. Three are hosted by OpenFreeMap and used as they are; 
 
 | Utility | Meaning | Example |
 | --- | --- | --- |
-| `theme-<name>` | Basemap, default ramp and legend style together: `paper` (ylorrd), `midnight` (viridis), `mono` (blues), `neon` (plasma), `topo` (terrain), `satellite` and `hybrid` (plasma) | `theme-midnight` |
+| `theme-<name>` | Basemap, default ramp and legend style together: `paper` (ylorrd), `midnight` (viridis), `mono` (blues), `neon` (plasma), `topo` (terrain), `silver` (skyline), `charcoal` (terracotta), `ink` (blush), `poster` (poster-warm), `satellite` and `hybrid` (plasma) | `theme-midnight` |
 | `relief-soft` | Shaded terrain, one light source | `relief-soft` |
 | `relief-steps` | Flat colour bands by height, like a layered model, with a faint shade | `relief-steps` |
 | `relief-sharp` | Shaded terrain lit from four directions; crisper ridges | `relief-sharp` |
@@ -182,6 +214,14 @@ A warning fires when a class colour is almost the basemap's ground colour, since
 - `relief-*`, `buildings-*`, `labels-*` and the element utilities need a kharita theme; with no basemap set they pick `paper`. On `basemap-light`, `dark` or `fiord` they raise an error.
 - A typed `ramp-` always beats the theme's default ramp. In a map with several layers, the first layer to set the basemap, theme, relief, buildings or labels wins.
 - Elevation comes from the Mapzen Terrain Tiles on AWS Open Data; place data from OpenStreetMap via OpenFreeMap. Both credits appear on the map.
+
+## Shapes and masks
+
+`shape="circle"` crops the map to a circle, the poster look; `shape="rounded"` rounds its corners. The page around it takes `backdrop=` or the theme's ground, and the map's credits move outside the circle. `mask-white/80` on a polygon layer covers everything outside those polygons, to spotlight a site.
+
+```python
+kh.map(buildings.assign(mix=[i % 5 for i in range(len(buildings))]), "theme-poster fill-[mix] scheme-cat ramp-poster-warm legend-none", shape="circle")
+```
 
 ## Contours
 

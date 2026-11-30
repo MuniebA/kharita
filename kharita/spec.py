@@ -11,13 +11,16 @@ DEFAULT_NUMERIC = ("viridis", "q5")
 DEFAULT_TEXT = ("set2", "cat")
 # Default numeric ramp each theme gives data it colours; kh.theme adds more
 THEME_RAMPS = {"paper": "ylorrd", "midnight": "viridis", "mono": "blues", "neon": "plasma",
-               "topo": "terrain", "satellite": "plasma", "hybrid": "plasma"}
+               "topo": "terrain", "satellite": "plasma", "hybrid": "plasma", "silver": "skyline",
+               "charcoal": "terracotta", "ink": "blush", "poster": "poster-warm"}
 # Map elements a style can recolour, in the order kh.help lists them
 ELEMENTS = ("land", "water", "rivers", "parks", "roads", "streets", "buildings", "borders",
             "admin", "labels")
 # Elements that can be switched off with <element>-none
 HIDEABLE = ("rivers", "parks", "roads", "streets", "borders", "admin")
-LEGEND_POSITIONS = {"tl": "top left", "tr": "top right", "bl": "bottom left", "br": "bottom right"}
+LEGEND_POSITIONS = {"tl": "top left", "tc": "top centre", "tr": "top right", "ml": "middle left",
+                    "mr": "middle right", "bl": "bottom left", "bc": "bottom centre",
+                    "br": "bottom right", "below": "below the map"}
 
 
 @dataclass(frozen=True)
@@ -70,6 +73,7 @@ class StyleSpec:
     buildings: str | None = None
     labels: bool | None = None
     halo: RGBA | None = None
+    mask: RGBA | None = None
     glow: bool = False
     elements: dict = field(default_factory=dict)
     legend: bool = True

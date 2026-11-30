@@ -38,3 +38,7 @@ class BindingError(KharitaError):
     def __init__(self, message: str, column: str | None = None):
         self.column = column
         super().__init__(message)
+
+
+class CardStyleError(KharitaError, ValueError):
+    """A word in a title_style or legend_style card style that kharita does not know."""

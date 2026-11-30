@@ -1,6 +1,6 @@
 # Phase 6: Symbols, labels, contours and the gallery
 
-**Status:** 6a, 6b and 6c passed on the laptop (6c on 30 Nov 2026), 884 tests passing. Phase 6 closes once the JupyterLab overlay fix is confirmed. Phase 7 (release) next.
+**Status:** 6a, 6b and 6c passed on the laptop; 6d and 6e built 30 Nov 2026, 1,005 tests passing. Phase 6 closes once `notebooks/06d_layout_and_designs.ipynb` and the docs site pass. Phase 7 (release) next.
 
 ## Goal
 
@@ -42,7 +42,7 @@ pip install -e .[dev,demo,terrain]
 pytest -q
 ```
 
-Then run `notebooks/06c_gallery_check.ipynb`, which runs every example, and `06a` and `06b` for the earlier features (needs `00` and `00b` data, and internet for the elevation tiles), and fill in the results table.
+Then run `notebooks/06d_layout_and_designs.ipynb` (6d and 6e), `06c_gallery_check.ipynb`, which runs every example, and `06a` and `06b` for the earlier features (needs `00` and `00b` data, and internet for the elevation tiles), and fill in the results table.
 
 ## 6a check (`notebooks/06a_symbols_labels_contours.ipynb`)
 
@@ -109,6 +109,45 @@ Munieb's question about the yellow box near Jebel Marra corrected an earlier fin
 The runner reported all seven examples ok with no warnings, after example 04 was changed to download the IPC file through HDX's API. Every example, the README and the cheat sheet passed by eye in VS Code, and example 06 ran in Colab installed from GitHub, with the title card and legend in their corners.
 
 One failure: in JupyterLab, examples 01, 04 and 05 showed the title card and legend above the map instead of over it. JupyterLab wraps the Lonboard map in an extra element, so the map never received the grid position the cards share, and the grid pushed it to a second row. Fixed by a CSS rule on the frame (`.kh-frame>*`) that puts every direct child in the same cell whatever wraps it. Reproduced and checked in JupyterLab 4.6 with ipywidgets 8.1: before, the map's grid area was `auto`; after, the map and both cards sit in cell 1 / 1. Needs a check on the laptop.
+
+## Plan added 30 Nov 2026
+
+Before Phase 7, Munieb asked for: seven analysis features (buffer, overlay, proximity, network, density, terrain, change detection), legend and title customisation (place anywhere, background, transparency, font), the designs and colours of the 41 images in the project's example 2 folder, and full documentation in the style of the Tailwind CSS docs. The analysis features and the full design study went into the roadmap (v0.2 to v0.5); layout controls, the example 2 themes and palettes (6d) and the docs site (6e) were built now, so the docs cover them.
+
+## What was built (6d)
+
+| Change | Where |
+| --- | --- |
+| Card style strings for the title and the legend: Tailwind words for background, blur, text colour and size, Google Fonts, weight, italic, uppercase, tracking, corners, border, shadow, padding, width, opacity, alignment, accent colour, `flex-row` | `kharita/cards.py` |
+| `title_style=`, `legend_style=` (first layer wins), `kicker=`, `*accent*` words in titles; on a title card, type words touch the title line only | `maps.py`, `legend.py` |
+| Ten places: eight on the map plus `above` and `below`; `legend-tc`, `-bc`, `-ml`, `-mr`, `-below` utilities | `maps.py`, `spec.py`, `registry.py` |
+| `legend={"counts": False}` and row legends | `legend.py` |
+| `mask-<colour>`: cover everything outside a layer's polygons | `adapter.py`, `registry.py` |
+| `shape="circle"` and `"rounded"`, `backdrop=`, credits moved outside a circle | `maps.py` |
+| Themes `silver`, `charcoal`, `ink`, `poster` (buildings in a mixed palette picked by height) | `basemaps.py`, `spec.py` |
+| Palettes `skyline`, `pollen`, `coral`, `terracotta`, `lilac`, `blush`, `zoning`, `kiln`, `poster-warm`, `poster-lemon`, `poster-lagoon`, sampled from the images | `tools/make_ramps.py`, `data/ramps.json` |
+| `kh.CardStyleError` | `errors.py` |
+| Each map in a notebook gets its own frame class, so maps with different layouts on one page do not clash | `maps.py` |
+
+## What was built (6e)
+
+| Change | Where |
+| --- | --- |
+| MkDocs Material site in the Tailwind docs style: kicker above each title, quick-reference tables, example cards with the picture over the code, colour swatches, ramp gallery; 38 pages | `mkdocs.yml`, `website/` |
+| Generated blocks (examples, quick reference, palette, ramps, basemaps, cheat sheet, API) kept current by `tools/make_site.py`, with a drift test | `tools/make_site.py`, `tests/test_site.py` |
+| 50 docs examples in one registry, the single source for page code and pictures | `tools/doc_examples.py` |
+| `tools/make_screenshots.py`: draws each example as a JPEG and a live page; skips ones already drawn, retries a slow page once, and refreshes the pages even after a failure | `tools/` |
+| GitHub Action that draws the maps, builds and publishes to GitHub Pages | `.github/workflows/docs.yml` |
+| `docs` extra: MkDocs Material, Playwright | `pyproject.toml` |
+
+## Decisions (6d, 6e)
+
+- Card styles reuse Tailwind's words and scales (text sizes 12 to 60 px, spacing in 4 px steps), so the title and legend are styled the way the map is.
+- A card style's position beats the `legend-` utility; in a multi-layer map the first `legend_style` wins, like the other map-wide settings.
+- The example 2 palettes are kharita originals (MIT): colours sampled from the images, not copied files.
+- Live maps are about 5 MB each, so they are drawn when the site is published, not committed; the JPEG previews are committed.
+- Material for MkDocs reaches end of life in May 2027; its successor Zensical reads the same `mkdocs.yml`.
+- The 50 examples were built here without a browser (stand-in data where the source was unreachable); their pictures must be drawn on the laptop or by the Action.
 
 ## Known issues
 

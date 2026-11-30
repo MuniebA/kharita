@@ -97,6 +97,23 @@ add("aurora", entry("sequential", "kharita", ["#2e1065", "#4338ca", "#0891b2", "
                                               "#a7f3d0"]))
 add("ember", entry("sequential", "kharita", ["#1c0a06", "#5b1a0b", "#9a2f0c", "#d9541a",
                                              "#f59e3b", "#fde68a"]))
+# Sampled from the example 2 design study (site reports, dark morphology, poster maps)
+EXAMPLE2 = {
+    "skyline": ("sequential", "f6e3a1 f3d78e eec07f e5a77c d98a83 c06f99 9b55b8 7a3fd1"),
+    "pollen": ("sequential", "c9a6d6 d6b9d6 e3cfd2 ecdfc6 f1ecb5 eef39a"),
+    "coral": ("sequential", "fde3e1 f9c4c0 f3aea9 ee968f e97f78 d64f47"),
+    "terracotta": ("sequential", "2a1517 4a2328 6e3236 9a4c45 c0725c dca07f f0cba6 f7e4c8"),
+    "lilac": ("sequential", "ece8f7 d1c7ec b7afd4 9990c0 857da5 685f8c 4d4473"),
+    "blush": ("sequential", "fbe4e8 f6cdd3 f6a5ab e08399 b46d87 8a5a6e 614f56"),
+    "zoning": ("categorical",
+               "a9d4f5 f2e39a 9fded3 f0a6d8 c7b9f0 b8ecd0 f4b6a0 cfe2f8 a5e4ef 3f7d5c"),
+    "kiln": ("categorical", "e6d3ad d77a5f a1473c 8da994 6d89a8 8e8475"),
+    "poster-warm": ("categorical", "c4273c e7714b f4a259 ffc757 7a3637"),
+    "poster-lemon": ("categorical", "fdfd45 f6d16a f1da88 e9c46a 89a146 737035"),
+    "poster-lagoon": ("categorical", "017e5e 46643e f4db86 f4cc67 fcfd47 978d54"),
+}
+for name, (kind, hexes) in EXAMPLE2.items():
+    add(name, entry(kind, "kharita", ["#" + h for h in hexes.split()]))
 add("ipc", entry("categorical", "fews-net", ["#cdfacd", "#fae61e", "#e67800", "#c80000", "#640000"],
                  keys=[{"value": "1", "color": "#cdfacd", "label": "1 Minimal"},
                        {"value": "2", "color": "#fae61e", "label": "2 Stressed"},
