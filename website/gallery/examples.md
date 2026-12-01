@@ -1,3 +1,7 @@
+---
+title: Python map examples on open data
+---
+
 <p class="kh-kicker">Gallery</p>
 
 # Examples

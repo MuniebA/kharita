@@ -1,3 +1,7 @@
+---
+title: Map legends in Python, placed and styled anywhere
+---
+
 <p class="kh-kicker">Title and legend</p>
 
 # Legends

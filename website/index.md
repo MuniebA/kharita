@@ -5,11 +5,11 @@ hide:
 ---
 
 <div class="kh-hero" markdown>
-<p class="kh-kicker">kharita, the Tailwind of maps</p>
+<p class="kh-kicker">kharita · the Python map library styled like Tailwind</p>
 
 # Designed maps from one style string
 
-<p class="kh-lead">kharita turns a GeoDataFrame and a short string of utilities into a classified, coloured, legended, titled map on a designed basemap. It is built on Lonboard, so the same string draws twenty states or a million points.</p>
+<p class="kh-lead">kharita is an open-source Python library for interactive maps. It turns a GeoDataFrame and a short string of utilities into a classified, coloured, legended, titled map on a designed basemap. It is built on Lonboard, so the same string draws twenty states or a million points.</p>
 
 [Get started](getting-started/installation.md){ .md-button .md-button--primary } [See the gallery](gallery/examples.md){ .md-button }
 </div>
@@ -65,8 +65,23 @@ Sixteen keyless basemaps: print paper, midnight, neon, topographic, poster, figu
 import geopandas as gpd
 import kharita as kh
 
-states = gpd.read_file("data/processed/sudan_states.gpkg")
+url = "https://raw.githubusercontent.com/MuniebA/kharita/main/data/processed/sudan_states.gpkg"
+states = gpd.read_file(url)
 kh.map(states, "theme-paper fill-[pop/area_km2] ramp-ylorrd scheme-q5 stroke-white", title="Population density")
 ```
 
+Install it with `pip install kharita`; it needs Python 3.11 or newer.
+
 Then read [Core concepts](getting-started/concepts.md), browse the [colour palette](colour/palette.md), or copy a recipe from the [gallery](gallery/recipes.md).
+
+## What is kharita?
+
+**What it is.** kharita is a free, open-source (MIT) Python library for designed, interactive maps. You describe a map in one string of short words, in the spirit of Tailwind CSS utility classes, and kharita writes the [Lonboard](https://github.com/developmentseed/lonboard) layers, legend, title and basemap.
+
+**What it makes.** Choropleth maps, proportional symbols, classed lines, labels, 3D extrusions, contour and relief maps, satellite basemaps and poster-style city maps, in Jupyter, JupyterLab, VS Code and Google Colab, or as one HTML file.
+
+**Who it is for.** Data scientists, GIS analysts, researchers and students who use GeoPandas and want a finished map in a few lines, without writing colour arrays and legends by hand.
+
+**How it compares.** Lonboard draws fast GPU maps; kharita adds classification, colour, legends, titles and designed basemaps on top. See [kharita compared](reference/compared.md) for folium, GeoPandas `explore()`, pydeck and Plotly.
+
+**The name.** *Kharita* (خريطة) is Arabic for map. Created by Munieb Awad; the source is on [GitHub](https://github.com/MuniebA/kharita) and the package on [PyPI](https://pypi.org/project/kharita/).

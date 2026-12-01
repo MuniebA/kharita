@@ -1,3 +1,7 @@
+---
+title: Satellite imagery basemaps for Python maps
+---
+
 <p class="kh-kicker">Basemaps</p>
 
 # Satellite imagery

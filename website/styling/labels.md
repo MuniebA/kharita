@@ -1,3 +1,7 @@
+---
+title: Map labels that never overlap
+---
+
 <p class="kh-kicker">Styling data</p>
 
 # Labels

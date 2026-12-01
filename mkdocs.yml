@@ -108,6 +108,7 @@ nav:
       - API: reference/api.md
       - Errors and fixes: reference/errors.md
       - FAQ: reference/faq.md
+      - kharita compared: reference/compared.md
       - What kharita is not for: reference/not-for.md
   - Project:
       - Roadmap: project/roadmap.md

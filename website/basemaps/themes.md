@@ -1,3 +1,7 @@
+---
+title: Basemaps and themes for Lonboard maps
+---
+
 <p class="kh-kicker">Basemaps</p>
 
 # Basemaps and themes

@@ -1,3 +1,7 @@
+---
+title: "Classify map data: quantiles, intervals and breaks"
+---
+
 <p class="kh-kicker">Styling data</p>
 
 # Classification

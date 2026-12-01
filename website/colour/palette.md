@@ -1,3 +1,7 @@
+---
+title: Tailwind colour palette for maps
+---
+
 <p class="kh-kicker">Colour</p>
 
 # Colour palette

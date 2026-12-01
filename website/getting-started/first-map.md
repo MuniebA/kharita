@@ -1,3 +1,7 @@
+---
+title: Your first choropleth map in Python
+---
+
 <p class="kh-kicker">Getting started</p>
 
 # Your first map

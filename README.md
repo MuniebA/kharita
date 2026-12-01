@@ -18,7 +18,7 @@
   <a href="https://github.com/MuniebA/kharita/issues/new/choose">Report a problem</a>
 </p>
 
-**kharita** turns a GeoDataFrame and a short string of utilities into a classified, coloured, legended and titled map on a designed basemap, the way Tailwind CSS styles a web page. It is built on [Lonboard](https://github.com/developmentseed/lonboard), so the same string draws twenty states or a million points. *Kharita* (خريطة) is Arabic for map.
+**kharita** is an open-source Python library for designed, interactive maps. It turns a GeoDataFrame and a short string of utilities into a classified, coloured, legended and titled map on a designed basemap, the way Tailwind CSS styles a web page. It is built on [Lonboard](https://github.com/developmentseed/lonboard), so the same string draws twenty states or a million points. *Kharita* (خريطة) is Arabic for map.
 
 ## Install
 

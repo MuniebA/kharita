@@ -1,3 +1,7 @@
+---
+title: "Core concepts: style strings for Python maps"
+---
+
 <p class="kh-kicker">Getting started</p>
 
 # Core concepts

@@ -1,3 +1,7 @@
+---
+title: "Colour ramps for maps: ColorBrewer, viridis, Crameri"
+---
+
 <p class="kh-kicker">Colour</p>
 
 # Ramps

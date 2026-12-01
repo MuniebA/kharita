@@ -1,3 +1,7 @@
+---
+title: Install kharita, a Python map library
+---
+
 <p class="kh-kicker">Getting started</p>
 
 # Installation

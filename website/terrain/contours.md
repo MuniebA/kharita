@@ -1,3 +1,7 @@
+---
+title: Contour lines from elevation data in Python
+---
+
 <p class="kh-kicker">Terrain</p>
 
 # Contours
